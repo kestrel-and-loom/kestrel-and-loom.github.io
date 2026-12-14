@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1020"><meta name="description" content="Kestrel & Loom — independent web design for businesses with ambition. Thoughtful design, clear content, and a considered online presence."><title>Kestrel &amp; Loom — Independent Web Design</title>
+<style>
+:root {
+  --navy: #0b1020;
+  --blue: #2f5bff;
+  --blue-hover: #2144d8;
+  --light-blue: #a6bbff;
+  --paper: #f7f9ff;
+  --line: #d5def2;
+  --muted: #495771;
+  font-family: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--navy); line-height: 1.65; }
+a { color: inherit; text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid #6084ff; outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.08; }
+h2 { font-size: clamp(2.15rem, 5vw, 4.2rem); letter-spacing: -.055em; }
+h3 { font-size: 1.35rem; letter-spacing: -.025em; }
+.wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: 16px; z-index: 5; background: white; padding: 12px; transform: translateY(-180%); }
+.skip:focus { transform: none; }
+header { background: var(--navy); color: white; border-bottom: 1px solid #ffffff24; }
+header .wrap, footer .top, footer .bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+header .wrap { min-height: 78px; }
+.logo { font-family: Georgia, serif; font-size: 1.6rem; letter-spacing: -.055em; white-space: nowrap; text-decoration: none; }
+.logo em { color: var(--blue); }
+header .logo em { color: var(--light-blue); }
+nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+nav a { font-size: .9rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.nav-contact { padding: 9px 14px; border: 1px solid #ffffff55; border-radius: 7px; }
+.arrow-icon { width: 1em; height: 1em; vertical-align: -.08em; }
+.mobile-menu { display: none; }
+.hero-shell {
+  color: white;
+  background: radial-gradient(ellipse at 82% 30%, #263f94, transparent 58%), var(--navy);
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: clamp(58px, 10vw, 126px);
+}
+.label { font-size: .75rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+.hero .label { color: var(--light-blue); }
+h1 { margin-block: 20px; font-size: clamp(2.7rem, 5.7vw, 5.5rem); letter-spacing: -.065em; }
+h1 em { color: var(--light-blue); font-style: normal; }
+.hero-bottom p { max-width: 38ch; color: #dce5ff; margin-bottom: 26px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--blue); color: white; font: inherit; font-weight: 700; text-decoration: none; padding: 12px 19px; border: 0; border-radius: 8px; cursor: pointer; }
+.button:hover { background: var(--blue-hover); }
+.showcase { min-width: 0; }
+.browser { overflow: hidden; background: #26332c; color: #f7f5ee; border: 1px solid #ffffff45; border-radius: 16px; box-shadow: 0 26px 70px #060b22a0; }
+.browser-bar, .preview-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 5%; border-bottom: 1px solid #ffffff35; font-size: .67rem; }
+.browser-bar { background: #151d32; }
+.preview-nav strong { letter-spacing: .08em; }
+.preview-hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 12px; padding: clamp(18px, 3vw, 42px) 5%; }
+.preview-eyebrow { color: #e0c4a4; font-size: .63rem; font-weight: 700; letter-spacing: .08em; }
+.preview-copy h2 { font-size: clamp(1.3rem, 2.9vw, 2.65rem); margin-block: 12px; }
+.preview-copy > p:not(.preview-eyebrow) { color: #e0e6db; font-size: .78rem; }
+.preview-cta { display: inline-block; margin-top: 12px; padding: 6px 10px; color: #19241d; background: #d6b68b; font-size: .66rem; font-weight: 700; }
+.preview-machine { color: #d6be97; }
+.preview-machine svg { display: block; width: 100%; }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-top: 14px; color: #dce5ff; font-size: .84rem; }
+.caption a { color: white; font-weight: 700; }
+.section, .studio, .contact { padding-block: clamp(60px, 9vw, 105px); }
+.heading { margin-bottom: 32px; }
+.heading .label, .contact .label { color: var(--blue-hover); margin-bottom: 14px; }
+.services, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.service, .step { background: white; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 14px; }
+.service p, .step p, .pricing-content p, .contact p, .faq p { margin-top: 12px; color: var(--muted); }
+.tags { display: block; margin-top: 14px; color: var(--navy); font-size: .84rem; font-weight: 650; }
+.studio { background: var(--navy); color: white; }
+.studio .label { color: var(--light-blue); margin-bottom: 14px; }
+.studio .right p + p { margin-top: 14px; }
+.studio .right { color: #dce5ff; }
+.studio .wrap, .contact .wrap, .faq { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 64px); }
+.faq { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 32px; }
+.faq h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
+.faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 650; }
+.pricing { border-top: 1px solid var(--line); }
+.pricing-content { max-width: 720px; }
+.pricing-list { margin-block: 20px; }
+.pricing-list div { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; border-bottom: 1px solid var(--line); padding-block: 12px; }
+.pricing-list span { color: var(--muted); }
+.demo-link { color: var(--blue-hover); font-weight: 700; }
+.contact { background: #e9efff; }
+.inquiry { display: grid; gap: 13px; background: white; border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3vw, 32px); }
+.inquiry label { display: grid; gap: 5px; font-size: .9rem; font-weight: 650; }
+.inquiry input, .inquiry textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 10px; border: 1px solid #aebbd6; color: var(--navy); border-radius: 6px; background: var(--paper); }
+.inquiry textarea { resize: vertical; }
+.contact .form-note { margin: 0; font-size: .85rem; }
+.email { display: inline-block; margin-top: 12px; overflow-wrap: anywhere; }
+footer { padding-block: 25px; }
+footer .bottom { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; color: var(--muted); font-size: .85rem; }
+@media (max-width: 800px) {
+  .desktop-nav { display: none; }
+  .mobile-menu { display: block; position: relative; }
+  .mobile-menu nav { position: absolute; right: 0; top: calc(100% + 10px); z-index: 2; background: var(--navy); border: 1px solid #ffffff45; border-radius: 8px; min-width: 170px; padding: 14px; flex-direction: column; align-items: flex-start; }
+  .hero, .studio .wrap, .contact .wrap, .faq { grid-template-columns: 1fr; }
+  .services, .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 32px); }
+  .pricing-list div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+.hero-bottom .founder-note { margin: 18px 0 0; font-size: .9rem; }
+.founder-note a { color: var(--light-blue); }
+.demo-stack { position: relative; padding: 0 clamp(16px, 6vw, 57px) 28px 0; }
+.phone-preview {
+  position: absolute; right: 0; bottom: 0; width: clamp(94px, 22%, 134px);
+  padding: 15px 8px 10px; border: 4px solid #151d32; border-radius: 15px;
+  background: #26332c; color: #f7f5ee; box-shadow: 0 12px 30px #060b2275;
+}
+.phone-brand { font-size: .47rem; letter-spacing: .05em; }
+.phone-preview strong { display: block; font-size: clamp(.75rem, 1.4vw, 1rem); line-height: 1.13; margin: 10px 0; }
+.phone-preview span { display: block; background: #d6b68b; color: #19241d; font-weight: 750; font-size: .57rem; padding: 5px; border-radius: 3px; }
+.demo-note { margin-top: 8px; color: #dce5ff; font-size: .86rem; }
+.project-start { background: #e9efff; padding: clamp(36px, 6vw, 60px) 0; }
+.project-start .wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px 48px; align-items: center; }
+.project-start h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
+.project-start p { color: var(--muted); margin-top: 9px; }
+.project-prompt { display: grid; gap: 10px; padding: 16px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+.project-prompt label { font-size: .87rem; font-weight: 700; }
+.project-prompt textarea { width: 100%; resize: vertical; font: inherit; color: var(--navy); background: var(--paper); border: 1px solid #aebbd6; border-radius: 7px; padding: 9px; }
+.project-prompt .button { justify-self: end; }
+.pricing-content { max-width: none; }
+.pricing-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pricing-list .scope-card { display: flex; flex-direction: column; padding: 24px; gap: 12px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+.scope-card ul { padding-left: 1.2rem; color: var(--muted); margin: 0 0 10px; }
+.scope-card .demo-link { margin-top: auto; align-self: start; }
+.project-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.project-types legend { padding: 0 0 7px; font-size: .9rem; font-weight: 700; }
+.project-types label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; cursor: pointer; }
+.project-types label:has(input:checked) { border-color: var(--blue); background: #edf1ff; }
+.project-types input { width: auto; margin: 0; accent-color: var(--blue); }
+@media (max-width: 800px) {
+  .project-start .wrap, .pricing-list { grid-template-columns: 1fr; }
+}
+.hero { padding-block: clamp(42px, 7vw, 90px); }
+.hero-monogram {
+  display: block;
+  width: clamp(124px, 15vw, 180px);
+  height: auto;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 10px 26px #5065ff48);
+}
+.hero-intake { margin-top: 22px; padding: 16px; border: 1px solid #ffffff38; border-radius: 14px; background: #111b35a6; }
+.hero-intake .project-types legend { font-size: 1rem; }
+.hero-intake .project-types label { border-color: #ffffff4a; font-size: .86rem; }
+.hero-intake .project-types label:has(input:checked) { color: var(--navy); background: #edf1ff; border-color: #edf1ff; }
+.hero-intake .intake-description { min-height: 2.6em; margin: 12px 0 14px; font-size: .9rem; color: #dce5ff; }
+.hero-intake .hero-actions { gap: 12px 16px; }
+@media (max-width: 420px) {
+  .hero-intake { padding: 12px; }
+}
+</style></head><body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="#top" aria-label="Kestrel and Loom home">Kestrel <em>&amp;</em> Loom</a><nav class="desktop-nav" aria-label="Main navigation"><a href="portfolio.html">Portfolio</a><a href="#services">Services</a><a href="#studio">The studio</a><a href="#process">Our process</a><a href="#pricing">Pricing</a><a class="nav-contact" href="#contact">Let’s talk <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav><details class="mobile-menu"><summary aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="portfolio.html">Portfolio</a><a href="#services">Services</a><a href="#studio">The studio</a><a href="#process">Our process</a><a href="#pricing">Pricing</a><a href="#contact">Let’s talk</a></nav></details></div>
+</header>
+<main id="main"><div class="hero-shell">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <img class="hero-monogram" src="data:image/webp;base64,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" width="292" height="294" alt="" fetchpriority="high">
+      <p class="label">Independent web design</p>
+      <h1 id="hero-title">Professional websites for <em>contractors.</em></h1>
+      <div class="hero-bottom">
+        <p>Show customers what you build, where you work, and how to get a quote.</p>
+        <div class="hero-intake">
+          <fieldset class="project-types" id="hero-project-types">
+            <legend>What can we help you with?</legend>
+            <label><input type="radio" name="hero-kind" value="New website"> New website</label>
+            <label><input type="radio" name="hero-kind" value="Redesign"> Redesign</label>
+            <label><input type="radio" name="hero-kind" value="Ongoing support"> Ongoing support</label>
+            <label><input type="radio" name="hero-kind" value="Not sure yet"> Not sure yet</label>
+          </fieldset>
+          <p class="intake-description" id="intake-description" aria-live="polite">Pick what fits and we’ll carry it into your inquiry.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Tell us about your project <span aria-hidden="true">↓</span></a>
+            <a href="portfolio.html">View our work</a>
+          </div>
+        </div>
+        <p class="founder-note">Work directly with Rowan, a web designer and former excavator operator. <a href="#studio">Meet Rowan</a></p>
+      </div>
+    </div>
+    <div class="showcase"><div class="demo-stack"><div class="browser demo-preview" aria-label="Preview of an excavation company website concept"><div class="browser-bar"><span aria-hidden="true">○ ○ ○</span><span>EXCAVATION WEBSITE CONCEPT</span><span aria-hidden="true">—</span></div><div class="preview-nav"><strong>EXCAVATION CO.</strong><span>Services &nbsp; Projects &nbsp; About</span></div><div class="preview-hero"><div class="preview-copy"><p class="preview-eyebrow">EXCAVATION &amp; SITE PREPARATION</p><h2>Good work starts from the ground up.</h2><p>From preparing a site to moving earth, a well-built foundation starts with the right team.</p><span class="preview-cta">Explore our services</span></div><div class="preview-machine" aria-hidden="true"><svg viewBox="0 0 550 340" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 280h510M48 303h455M128 250h218M145 249l-25-27h211l-26 27M124 222h209M164 219v-87h92l28 44v43M177 145h61l19 33h-80v-33ZM285 199h39v21h-39M250 134l27-22 31 10M273 112l75-75 19 9-54 86M350 37l57 20 35 108-14 7-47-95-39-14M428 172l29 19-12 37-35-15-12-33 31-8ZM139 253a19 19 0 1 0 38 0m0 0a19 19 0 1 0 38 0m0 0a19 19 0 1 0 38 0m0 0a19 19 0 1 0 38 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 96h116M78 108h69M350 300l24-15 31 15 30-12 39 12" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/></svg></div></div></div>
+      <div class="phone-preview" aria-hidden="true">
+        <div class="phone-brand">EXCAVATION CO.</div>
+        <strong>Good work starts from the ground up.</strong>
+        <span>Request a quote</span>
+      </div>
+      </div>
+      <div class="caption">
+        <span>Excavation website concept</span>
+        <a href="excavation-demo.html">Open the demo ↗</a>
+      </div>
+      <p class="demo-note">Clear services on desktop and an easy-to-find quote button on mobile.</p>
+    </div>
+  </section>
+</div>
+<section class="project-start" aria-labelledby="project-start-title">
+  <div class="wrap">
+    <div>
+      <h2 id="project-start-title">What should your website do for you?</h2>
+      <p>Start with one sentence. You can add the details before you email Rowan.</p>
+    </div>
+    <form class="project-prompt" id="project-prompt" action="#contact">
+      <label for="project-idea">Your website goal</label>
+      <textarea id="project-idea" rows="2" required placeholder="I want customers to see our excavation work and request a quote."></textarea>
+      <button class="button" type="submit">Continue to inquiry <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+<section class="section wrap" id="services" aria-labelledby="services-title"><div class="heading"><p class="label">What we do</p><h2 id="services-title">Web design services</h2></div><div class="services">
+<article class="service"><h3>Website design</h3><p>A professional home for your business, with clear service pages, project photos, and a design that reflects the quality of your work.<span class="tags">Visual direction · Page layouts · Mobile design</span></p>
+</article>
+<article class="service"><h3>Website builds</h3><p>A website built to work on phones and computers, with clear navigation, service areas, and easy ways for customers to contact you.<span class="tags">Responsive development · Clear navigation · Launch setup</span></p>
+</article>
+<article class="service"><h3>Refresh &amp; refine</h3><p>Already have a website? We can refresh its design, update your services and photos, and help you prepare for a new launch.<span class="tags">Website redesigns · Content structure · Visual consistency</span></p>
+</article></div>
+</section>
+<section class="studio" id="studio" aria-labelledby="studio-title"><div class="wrap"><div><p class="label">Meet Rowan</p><h2 id="studio-title">Built with an understanding<br>of your work.</h2></div><div class="right"><p>I go by Rowan here. I’m the designer behind Kestrel &amp; Loom. I’ve worked as an excavator operator, and I know how much skill and care goes into construction work.</p><p>Your work speaks for itself. Your website should help people see it, understand what you do, and know how to reach you.</p><p>Whether you need your first website or a fresh start for an existing one, I’ll work with you to create a site that fits your business.</p></div></div>
+</section>
+<section class="section wrap" id="process" aria-labelledby="process-title"><div class="heading"><p class="label">How we work</p><h2 id="process-title">From first conversation<br>to a confident launch.</h2></div><div class="steps">
+<article class="step"><h3>Find the direction.</h3><p>We talk through your business, audience, and goals. Together, we define the pages, content, and visual direction your website needs.</p>
+</article>
+<article class="step"><h3>Shape the details.</h3><p>We design and build your site, with space for your feedback along the way. Each page takes shape around a clear purpose.</p>
+</article>
+<article class="step"><h3>Make it yours.</h3><p>We review the site together, check the details across screen sizes, and prepare for launch. You’ll know what’s included and how to move forward.</p>
+</article></div><div class="faq"><div><p class="label">A few useful details</p><h2>Before we begin.</h2></div><div><details><summary>What does a website cost?</summary><p>It depends on the number of pages, the features you need, and how much content is ready. Tell us a little about your project and we’ll put together a clear scope and quote before work begins.</p></details><details><summary>Can you update my existing website?</summary><p>Yes. Send us your current website and what you’d like to improve. We’ll look at its design and structure, then discuss whether a focused refresh or a new build makes the most sense.</p></details><details><summary>What should I have ready?</summary><p>A short description of your business, your goals for the site, and any existing branding, photos, or text are a helpful start. It’s fine if you don’t have everything figured out—we can work through the direction together.</p></details><details><summary>How long does a project take?</summary><p>Timing depends on the scope and how quickly content and feedback are available. We’ll agree on a timeline at the start, so you know what to expect at each stage.</p></details></div></div>
+</section>
+<section class="pricing section wrap" id="pricing" aria-labelledby="pricing-title">
+  <div class="heading">
+    <p class="label">Pricing</p>
+    <h2 id="pricing-title">Find the right fit for your site.</h2>
+  </div>
+  <div class="pricing-content">
+    <p>We’ll agree on the scope and give you a quote before work begins.</p>
+    <div class="pricing-list">
+      <article class="scope-card">
+        <h3>New website</h3>
+        <p>For a business that needs its first site.</p>
+        <ul><li>Service and project pages</li><li>Mobile-friendly layouts</li><li>Launch setup</li></ul>
+        <a class="demo-link" href="#contact" data-project-type="New website">Get a new site quote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="scope-card">
+        <h3>Website redesign</h3>
+        <p>For a site that no longer reflects your work.</p>
+        <ul><li>Design and layout updates</li><li>Reorganized pages and navigation</li><li>Updated services and photos</li></ul>
+        <a class="demo-link" href="#contact" data-project-type="Redesign">Get a redesign quote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="scope-card">
+        <h3>Ongoing support</h3>
+        <p>For a site you want help maintaining.</p>
+        <ul><li>Discuss hosting and updates</li><li>Agree on what’s included</li><li>Review ongoing costs in your quote</li></ul>
+        <a class="demo-link" href="#contact" data-project-type="Ongoing support">Ask about support <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap"><div><h2 id="contact-title">Tell us about your project.</h2><p>Tell us what you’re building, what’s changing, or what you have in mind. We’ll take it from there.</p></div><div>
+<form class="inquiry" id="inquiry">
+  <fieldset class="project-types">
+    <legend>What do you need?</legend>
+    <label><input type="radio" name="kind" value="New website"> New website</label>
+    <label><input type="radio" name="kind" value="Redesign"> Redesign</label>
+    <label><input type="radio" name="kind" value="Ongoing support"> Ongoing support</label>
+    <label><input type="radio" name="kind" value="Not sure yet"> Not sure yet</label>
+  </fieldset>
+  <label>Your name<input name="name" autocomplete="name" required></label><label>Business name<input name="business" autocomplete="organization"></label><label>Your email<input name="email" type="email" autocomplete="email" required></label><label>Tell me about your project<textarea name="project" rows="4" required placeholder="What does your company do, and what do you need from your website?"></textarea></label><button class="button" type="submit">Prepare your email <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="form-note">This opens your email app with your message ready to review and send.</p>
+</form><a class="email" href="mailto:kestrelandloom@gmail.com">kestrelandloom@gmail.com</a></div></div>
+</section>
+</main>
+<footer class="wrap"><div class="top"><a class="logo" href="#top">Kestrel <em>&amp;</em> Loom</a></div><div class="bottom"><span>© 2026 Kestrel &amp; Loom</span><span>Independent web design studio</span></div>
+</footer>
+<script>
+  const inquiry = document.getElementById('inquiry');
+  const promptForm = document.getElementById('project-prompt');
+  const projectIdea = document.getElementById('project-idea');
+
+  promptForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const idea = projectIdea.value.trim();
+    const project = inquiry.elements.project;
+    if (idea && project.value.trim()) {
+      const goal = 'Website goal: ' + idea;
+      if (!project.value.split('\n').includes(goal)) {
+        project.value += '\n\n' + goal;
+      }
+    } else if (idea) {
+      project.value = 'Website goal: ' + idea;
+    }
+    window.location.hash = 'contact';
+    inquiry.elements.name.focus({ preventScroll: true });
+  });
+
+  const heroTypes = document.getElementById('hero-project-types');
+  const heroOptions = Array.from(heroTypes.querySelectorAll('input'));
+  const intakeDescription = document.getElementById('intake-description');
+  const projectDescriptions = new Map([
+    ['New website', 'Let’s plan a site that shows off your work and makes it easy to request a quote.'],
+    ['Redesign', 'Share your current site and what you want it to do better.'],
+    ['Ongoing support', 'Tell us where you could use help, from hosting to keeping project photos and services current.'],
+    ['Not sure yet', 'Tell us what you want to improve and we’ll figure out a starting point together.']
+  ]);
+
+  function selectProjectType(type) {
+    inquiry.elements.kind.value = type;
+    heroOptions.forEach(option => { option.checked = option.value === type; });
+    if (projectDescriptions.has(type)) {
+      intakeDescription.textContent = projectDescriptions.get(type);
+    }
+  }
+
+  heroTypes.addEventListener('change', event => selectProjectType(event.target.value));
+  inquiry.querySelector('.project-types').addEventListener('change', event => {
+    selectProjectType(event.target.value);
+  });
+  document.querySelectorAll('[data-project-type]').forEach(link => {
+    link.addEventListener('click', () => selectProjectType(link.dataset.projectType));
+  });
+
+  inquiry.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(inquiry);
+    const body = [
+      'Name: ' + data.get('name'),
+      'Business: ' + data.get('business'),
+      'Email: ' + data.get('email'),
+      'Project type: ' + (data.get('kind') || 'Not specified'),
+      '',
+      'Project details:',
+      data.get('project')
+    ].join('\n');
+    window.location.href = 'mailto:kestrelandloom@gmail.com?subject=' +
+      encodeURIComponent('Website project inquiry') + '&body=' + encodeURIComponent(body);
+  });
+
+  const mobileMenu = document.querySelector('.mobile-menu');
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { mobileMenu.open = false; });
+  });
+</script></body></html>
