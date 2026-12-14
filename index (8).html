@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1020"><meta name="description" content="Kestrel & Loom — independent web design for businesses with ambition. Thoughtful design, clear content, and a considered online presence."><title>Kestrel &amp; Loom — Independent Web Design</title>
+<style>
+:root {
+  --navy: #0b1020;
+  --blue: #2f5bff;
+  --blue-hover: #2144d8;
+  --light-blue: #a6bbff;
+  --paper: #f7f9ff;
+  --line: #d5def2;
+  --muted: #495771;
+  font-family: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--navy); line-height: 1.65; }
+a { color: inherit; text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid #6084ff; outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.08; }
+h2 { font-size: clamp(2.15rem, 5vw, 4.2rem); letter-spacing: -.055em; }
+h3 { font-size: 1.35rem; letter-spacing: -.025em; }
+.wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: 16px; z-index: 5; background: white; padding: 12px; transform: translateY(-180%); }
+.skip:focus { transform: none; }
+header { background: var(--navy); color: white; border-bottom: 1px solid #ffffff24; }
+header .wrap, footer .top, footer .bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+header .wrap { min-height: 78px; }
+.logo { font-family: Georgia, serif; font-size: 1.6rem; letter-spacing: -.055em; white-space: nowrap; text-decoration: none; }
+.logo em { color: var(--blue); }
+header .logo em { color: var(--light-blue); }
+nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+nav a { font-size: .9rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.nav-contact { padding: 9px 14px; border: 1px solid #ffffff55; border-radius: 7px; }
+.arrow-icon { width: 1em; height: 1em; vertical-align: -.08em; }
+.mobile-menu { display: none; }
+.hero-shell {
+  color: white;
+  background: radial-gradient(ellipse at 82% 30%, #263f94, transparent 58%), var(--navy);
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: clamp(58px, 10vw, 126px);
+}
+.label { font-size: .75rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+.hero .label { color: var(--light-blue); }
+h1 { margin-block: 20px; font-size: clamp(2.7rem, 5.7vw, 5.5rem); letter-spacing: -.065em; }
+h1 em { color: var(--light-blue); font-style: normal; }
+.hero-bottom p { max-width: 38ch; color: #dce5ff; margin-bottom: 26px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--blue); color: white; font: inherit; font-weight: 700; text-decoration: none; padding: 12px 19px; border: 0; border-radius: 8px; cursor: pointer; }
+.button:hover { background: var(--blue-hover); }
+.showcase { min-width: 0; }
+.browser { overflow: hidden; background: #26332c; color: #f7f5ee; border: 1px solid #ffffff45; border-radius: 16px; box-shadow: 0 26px 70px #060b22a0; }
+.browser-bar, .preview-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 5%; border-bottom: 1px solid #ffffff35; font-size: .67rem; }
+.browser-bar { background: #151d32; }
+.preview-nav strong { letter-spacing: .08em; }
+.preview-hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 12px; padding: clamp(18px, 3vw, 42px) 5%; }
+.preview-eyebrow { color: #e0c4a4; font-size: .63rem; font-weight: 700; letter-spacing: .08em; }
+.preview-copy h2 { font-size: clamp(1.3rem, 2.9vw, 2.65rem); margin-block: 12px; }
+.preview-copy > p:not(.preview-eyebrow) { color: #e0e6db; font-size: .78rem; }
+.preview-cta { display: inline-block; margin-top: 12px; padding: 6px 10px; color: #19241d; background: #d6b68b; font-size: .66rem; font-weight: 700; }
+.preview-machine { color: #d6be97; }
+.preview-machine svg { display: block; width: 100%; }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-top: 14px; color: #dce5ff; font-size: .84rem; }
+.caption a { color: white; font-weight: 700; }
+.section, .studio, .contact { padding-block: clamp(60px, 9vw, 105px); }
+.heading { margin-bottom: 32px; }
+.heading .label, .contact .label { color: var(--blue-hover); margin-bottom: 14px; }
+.services, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.service, .step { background: white; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 14px; }
+.service p, .step p, .pricing-content p, .contact p, .faq p { margin-top: 12px; color: var(--muted); }
+.tags { display: block; margin-top: 14px; color: var(--navy); font-size: .84rem; font-weight: 650; }
+.studio { background: var(--navy); color: white; }
+.studio .label { color: var(--light-blue); margin-bottom: 14px; }
+.studio .right p + p { margin-top: 14px; }
+.studio .right { color: #dce5ff; }
+.studio .wrap, .contact .wrap, .faq { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 64px); }
+.faq { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 32px; }
+.faq h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
+.faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 650; }
+.pricing { border-top: 1px solid var(--line); }
+.pricing-content { max-width: 720px; }
+.pricing-list { margin-block: 20px; }
+.pricing-list div { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; border-bottom: 1px solid var(--line); padding-block: 12px; }
+.pricing-list span { color: var(--muted); }
+.demo-link { color: var(--blue-hover); font-weight: 700; }
+.contact { background: #e9efff; }
+.inquiry { display: grid; gap: 13px; background: white; border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3vw, 32px); }
+.inquiry label { display: grid; gap: 5px; font-size: .9rem; font-weight: 650; }
+.inquiry input, .inquiry textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: 10px; border: 1px solid #aebbd6; color: var(--navy); border-radius: 6px; background: var(--paper); }
+.inquiry textarea { resize: vertical; }
+.contact .form-note { margin: 0; font-size: .85rem; }
+.email { display: inline-block; margin-top: 12px; overflow-wrap: anywhere; }
+footer { padding-block: 25px; }
+footer .bottom { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; color: var(--muted); font-size: .85rem; }
+@media (max-width: 800px) {
+  .desktop-nav { display: none; }
+  .mobile-menu { display: block; position: relative; }
+  .mobile-menu nav { position: absolute; right: 0; top: calc(100% + 10px); z-index: 2; background: var(--navy); border: 1px solid #ffffff45; border-radius: 8px; min-width: 170px; padding: 14px; flex-direction: column; align-items: flex-start; }
+  .hero, .studio .wrap, .contact .wrap, .faq { grid-template-columns: 1fr; }
+  .services, .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 32px); }
+  .pricing-list div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+.hero-bottom .founder-note { margin: 18px 0 0; font-size: .9rem; }
+.founder-note a { color: var(--light-blue); }
+.demo-stack { position: relative; padding: 0 clamp(16px, 6vw, 57px) 28px 0; }
+.phone-preview {
+  position: absolute; right: 0; bottom: 0; width: clamp(94px, 22%, 134px);
+  padding: 15px 8px 10px; border: 4px solid #151d32; border-radius: 15px;
+  background: #26332c; color: #f7f5ee; box-shadow: 0 12px 30px #060b2275;
+}
+.phone-brand { font-size: .47rem; letter-spacing: .05em; }
+.phone-preview strong { display: block; font-size: clamp(.75rem, 1.4vw, 1rem); line-height: 1.13; margin: 10px 0; }
+.phone-preview span { display: block; background: #d6b68b; color: #19241d; font-weight: 750; font-size: .57rem; padding: 5px; border-radius: 3px; }
+.demo-note { margin-top: 8px; color: #dce5ff; font-size: .86rem; }
+.project-start { background: #e9efff; padding: clamp(36px, 6vw, 60px) 0; }
+.project-start .wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px 48px; align-items: center; }
+.project-start h2 { font-size: clamp(1.75rem, 4vw, 3rem); }
+.project-start p { color: var(--muted); margin-top: 9px; }
+.project-prompt { display: grid; gap: 10px; padding: 16px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+.project-prompt label { font-size: .87rem; font-weight: 700; }
+.project-prompt textarea { width: 100%; resize: vertical; font: inherit; color: var(--navy); background: var(--paper); border: 1px solid #aebbd6; border-radius: 7px; padding: 9px; }
+.project-prompt .button { justify-self: end; }
+.pricing-content { max-width: none; }
+.pricing-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pricing-list .scope-card { display: flex; flex-direction: column; padding: 24px; gap: 12px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+.scope-card ul { padding-left: 1.2rem; color: var(--muted); margin: 0 0 10px; }
+.scope-card .demo-link { margin-top: auto; align-self: start; }
+.project-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.project-types legend { padding: 0 0 7px; font-size: .9rem; font-weight: 700; }
+.project-types label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; cursor: pointer; }
+.project-types label:has(input:checked) { border-color: var(--blue); background: #edf1ff; }
+.project-types input { width: auto; margin: 0; accent-color: var(--blue); }
+@media (max-width: 800px) {
+  .project-start .wrap, .pricing-list { grid-template-columns: 1fr; }
+}
+</style></head><body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="logo" href="#top" aria-label="Kestrel and Loom home">Kestrel <em>&amp;</em> Loom</a><nav class="desktop-nav" aria-label="Main navigation"><a href="portfolio.html">Portfolio</a><a href="#services">Services</a><a href="#studio">The studio</a><a href="#process">Our process</a><a href="#pricing">Pricing</a><a class="nav-contact" href="#contact">Let’s talk <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav><details class="mobile-menu"><summary aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="portfolio.html">Portfolio</a><a href="#services">Services</a><a href="#studio">The studio</a><a href="#process">Our process</a><a href="#pricing">Pricing</a><a href="#contact">Let’s talk</a></nav></details></div>
+</header>
+<main id="main"><div class="hero-shell">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="label">Independent web design</p>
+      <h1 id="hero-title">Professional websites for <em>contractors.</em></h1>
+      <div class="hero-bottom">
+        <p>Show customers what you build, where you work, and how to get a quote.</p>
+        <div class="hero-actions">
+          <a class="button" href="#contact">Let’s talk</a>
+          <a href="portfolio.html">View our work</a>
+        </div>
+        <p class="founder-note">Work directly with Max, a web designer and former excavator operator. <a href="#studio">Meet Max</a></p>
+      </div>
+    </div>
+    <div class="showcase"><div class="demo-stack"><div class="browser demo-preview" aria-label="Preview of an excavation company website concept"><div class="browser-bar"><span aria-hidden="true">○ ○ ○</span><span>EXCAVATION WEBSITE CONCEPT</span><span aria-hidden="true">—</span></div><div class="preview-nav"><strong>EXCAVATION CO.</strong><span>Services &nbsp; Projects &nbsp; About</span></div><div class="preview-hero"><div class="preview-copy"><p class="preview-eyebrow">EXCAVATION &amp; SITE PREPARATION</p><h2>Good work starts from the ground up.</h2><p>From preparing a site to moving earth, a well-built foundation starts with the right team.</p><span class="preview-cta">Explore our services</span></div><div class="preview-machine" aria-hidden="true"><svg viewBox="0 0 550 340" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 280h510M48 303h455M128 250h218M145 249l-25-27h211l-26 27M124 222h209M164 219v-87h92l28 44v43M177 145h61l19 33h-80v-33ZM285 199h39v21h-39M250 134l27-22 31 10M273 112l75-75 19 9-54 86M350 37l57 20 35 108-14 7-47-95-39-14M428 172l29 19-12 37-35-15-12-33 31-8ZM139 253a19 19 0 1 0 38 0m0 0a19 19 0 1 0 38 0m0 0a19 19 0 1 0 38 0m0 0a19 19 0 1 0 38 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 96h116M78 108h69M350 300l24-15 31 15 30-12 39 12" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/></svg></div></div></div>
+      <div class="phone-preview" aria-hidden="true">
+        <div class="phone-brand">EXCAVATION CO.</div>
+        <strong>Good work starts from the ground up.</strong>
+        <span>Request a quote</span>
+      </div>
+      </div>
+      <div class="caption">
+        <span>Excavation website concept</span>
+        <a href="excavation-demo.html">Open the demo ↗</a>
+      </div>
+      <p class="demo-note">Clear services on desktop and an easy-to-find quote button on mobile.</p>
+    </div>
+  </section>
+</div>
+<section class="project-start" aria-labelledby="project-start-title">
+  <div class="wrap">
+    <div>
+      <h2 id="project-start-title">What should your website do for you?</h2>
+      <p>Start with one sentence. You can add the details before you email Max.</p>
+    </div>
+    <form class="project-prompt" id="project-prompt" action="#contact">
+      <label for="project-idea">Your website goal</label>
+      <textarea id="project-idea" rows="2" required placeholder="I want customers to see our excavation work and request a quote."></textarea>
+      <button class="button" type="submit">Continue to inquiry <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+<section class="section wrap" id="services" aria-labelledby="services-title"><div class="heading"><p class="label">What we do</p><h2 id="services-title">Web design services</h2></div><div class="services">
+<article class="service"><h3>Website design</h3><p>A professional home for your business, with clear service pages, project photos, and a design that reflects the quality of your work.<span class="tags">Visual direction · Page layouts · Mobile design</span></p>
+</article>
+<article class="service"><h3>Website builds</h3><p>A website built to work on phones and computers, with clear navigation, service areas, and easy ways for customers to contact you.<span class="tags">Responsive development · Clear navigation · Launch setup</span></p>
+</article>
+<article class="service"><h3>Refresh &amp; refine</h3><p>Already have a website? We can refresh its design, update your services and photos, and help you prepare for a new launch.<span class="tags">Website redesigns · Content structure · Visual consistency</span></p>
+</article></div>
+</section>
+<section class="studio" id="studio" aria-labelledby="studio-title"><div class="wrap"><div><p class="label">Meet Max</p><h2 id="studio-title">Built with an understanding<br>of your work.</h2></div><div class="right"><p>I’m Max, the person behind Kestrel &amp; Loom. I’ve worked as an excavator operator, and I know how much skill and care goes into construction work.</p><p>Your work speaks for itself. Your website should help people see it, understand what you do, and know how to reach you.</p><p>Whether you need your first website or a fresh start for an existing one, I’ll work with you to create a site that fits your business.</p></div></div>
+</section>
+<section class="section wrap" id="process" aria-labelledby="process-title"><div class="heading"><p class="label">How we work</p><h2 id="process-title">From first conversation<br>to a confident launch.</h2></div><div class="steps">
+<article class="step"><h3>Find the direction.</h3><p>We talk through your business, audience, and goals. Together, we define the pages, content, and visual direction your website needs.</p>
+</article>
+<article class="step"><h3>Shape the details.</h3><p>We design and build your site, with space for your feedback along the way. Each page takes shape around a clear purpose.</p>
+</article>
+<article class="step"><h3>Make it yours.</h3><p>We review the site together, check the details across screen sizes, and prepare for launch. You’ll know what’s included and how to move forward.</p>
+</article></div><div class="faq"><div><p class="label">A few useful details</p><h2>Before we begin.</h2></div><div><details><summary>What does a website cost?</summary><p>It depends on the number of pages, the features you need, and how much content is ready. Tell us a little about your project and we’ll put together a clear scope and quote before work begins.</p></details><details><summary>Can you update my existing website?</summary><p>Yes. Send us your current website and what you’d like to improve. We’ll look at its design and structure, then discuss whether a focused refresh or a new build makes the most sense.</p></details><details><summary>What should I have ready?</summary><p>A short description of your business, your goals for the site, and any existing branding, photos, or text are a helpful start. It’s fine if you don’t have everything figured out—we can work through the direction together.</p></details><details><summary>How long does a project take?</summary><p>Timing depends on the scope and how quickly content and feedback are available. We’ll agree on a timeline at the start, so you know what to expect at each stage.</p></details></div></div>
+</section>
+<section class="pricing section wrap" id="pricing" aria-labelledby="pricing-title">
+  <div class="heading">
+    <p class="label">Pricing</p>
+    <h2 id="pricing-title">Find the right fit for your site.</h2>
+  </div>
+  <div class="pricing-content">
+    <p>We’ll agree on the scope and give you a quote before work begins.</p>
+    <div class="pricing-list">
+      <article class="scope-card">
+        <h3>New website</h3>
+        <p>For a business that needs its first site.</p>
+        <ul><li>Service and project pages</li><li>Mobile-friendly layouts</li><li>Launch setup</li></ul>
+        <a class="demo-link" href="#contact" data-project-type="New website">Get a new site quote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="scope-card">
+        <h3>Website redesign</h3>
+        <p>For a site that no longer reflects your work.</p>
+        <ul><li>Design and layout updates</li><li>Reorganized pages and navigation</li><li>Updated services and photos</li></ul>
+        <a class="demo-link" href="#contact" data-project-type="Redesign">Get a redesign quote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="scope-card">
+        <h3>Ongoing support</h3>
+        <p>For a site you want help maintaining.</p>
+        <ul><li>Discuss hosting and updates</li><li>Agree on what’s included</li><li>Review ongoing costs in your quote</li></ul>
+        <a class="demo-link" href="#contact" data-project-type="Ongoing support">Ask about support <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap"><div><h2 id="contact-title">Tell us about your project.</h2><p>Tell us what you’re building, what’s changing, or what you have in mind. We’ll take it from there.</p></div><div>
+<form class="inquiry" id="inquiry">
+  <fieldset class="project-types">
+    <legend>What do you need?</legend>
+    <label><input type="radio" name="kind" value="New website"> New website</label>
+    <label><input type="radio" name="kind" value="Redesign"> Redesign</label>
+    <label><input type="radio" name="kind" value="Ongoing support"> Ongoing support</label>
+    <label><input type="radio" name="kind" value="Not sure yet"> Not sure yet</label>
+  </fieldset>
+  <label>Your name<input name="name" autocomplete="name" required></label><label>Business name<input name="business" autocomplete="organization"></label><label>Your email<input name="email" type="email" autocomplete="email" required></label><label>Tell me about your project<textarea name="project" rows="4" required placeholder="What does your company do, and what do you need from your website?"></textarea></label><button class="button" type="submit">Prepare your email <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class="form-note">This opens your email app with your message ready to review and send.</p>
+</form><a class="email" href="mailto:kestrelandloom@gmail.com">kestrelandloom@gmail.com</a></div></div>
+</section>
+</main>
+<footer class="wrap"><div class="top"><a class="logo" href="#top">Kestrel <em>&amp;</em> Loom</a></div><div class="bottom"><span>© 2026 Kestrel &amp; Loom</span><span>Independent web design studio</span></div>
+</footer>
+<script>
+  const inquiry = document.getElementById('inquiry');
+  const promptForm = document.getElementById('project-prompt');
+  const projectIdea = document.getElementById('project-idea');
+
+  promptForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const idea = projectIdea.value.trim();
+    const project = inquiry.elements.project;
+    if (idea && project.value.trim()) {
+      const goal = 'Website goal: ' + idea;
+      if (!project.value.split('\n').includes(goal)) {
+        project.value += '\n\n' + goal;
+      }
+    } else if (idea) {
+      project.value = 'Website goal: ' + idea;
+    }
+    window.location.hash = 'contact';
+    inquiry.elements.name.focus({ preventScroll: true });
+  });
+
+  document.querySelectorAll('[data-project-type]').forEach(link => {
+    link.addEventListener('click', () => {
+      inquiry.elements.kind.value = link.dataset.projectType;
+    });
+  });
+
+  inquiry.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(inquiry);
+    const body = [
+      'Name: ' + data.get('name'),
+      'Business: ' + data.get('business'),
+      'Email: ' + data.get('email'),
+      'Project type: ' + (data.get('kind') || 'Not specified'),
+      '',
+      'Project details:',
+      data.get('project')
+    ].join('\n');
+    window.location.href = 'mailto:kestrelandloom@gmail.com?subject=' +
+      encodeURIComponent('Website project inquiry') + '&body=' + encodeURIComponent(body);
+  });
+
+  const mobileMenu = document.querySelector('.mobile-menu');
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { mobileMenu.open = false; });
+  });
+</script></body></html>
