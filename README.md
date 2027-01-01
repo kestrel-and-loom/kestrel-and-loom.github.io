@@ -24,7 +24,7 @@ The Python checks verify local links and fragment targets, asset references, pro
 - `sculpture.js` draws the interactive trefoil. Its AVIF and WebP stills in `assets/art` carry the initial view and fallback. Idle motion uses CSS. WebGL draws on interaction and stops when the view settles.
 - The four fictional demos share `demo.css`. The project previews in `assets/projects` are captures of the demo covers, excluding the KESTREL return bar. Desktop crops are 1190 × 690 and phone crops are 390 × 730. Refresh both when a demo changes.
 - `portfolio.html` points to the work section. The former backup pages at `indexb*.html` point to the current homepage. The old copies remain in Git history.
-- `assets/kestrel.webp` uses the original monogram’s alpha mask. The fonts are locally hosted Latin subsets of Inter and Oswald with licenses in `assets/fonts`. The concept imagery is generated for these fictional businesses.
+- `assets/kestrel.webp` uses the original monogram’s alpha mask. The site uses a locally hosted Latin subset of the Sora variable font with its license in `assets/fonts`. The concept imagery is generated for these fictional businesses.
 
 ## Contact flow
 

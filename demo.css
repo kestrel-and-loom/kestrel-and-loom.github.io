@@ -1,16 +1,4 @@
 /* Shared layout and return navigation for the studio's fictional concepts. */
-@font-face {
-  font-family: Inter;
-  src: url('assets/fonts/inter.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Oswald;
-  src: url('assets/fonts/oswald.woff2') format('woff2');
-  font-weight: 200 700;
-  font-display: swap;
-}
 * {
   box-sizing: border-box;
 }
@@ -24,10 +12,8 @@ p {
 body {
   color: var(--ink);
   background: var(--paper);
-  font:
-    17px/1.6 Inter,
-    sans-serif;
-  letter-spacing: -0.02em;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.6;
 }
 a {
   color: inherit;
@@ -69,7 +55,7 @@ aside a {
   font-weight: 730;
 }
 aside span {
-  font-weight: 440;
+  font-weight: 400;
   color: #e5e6e8;
 }
 .cover {
@@ -82,13 +68,14 @@ header {
   gap: 20px;
 }
 .wordmark {
-  font: 500 clamp(24px, 2.6vw, 44px)/1 var(--display);
+  font-size: clamp(21px, 2.38vw, 40px);
+  font-weight: 650;
+  line-height: 1.1;
   letter-spacing: -0.05em;
 }
 nav {
   gap: 3vw;
   font-size: 15px;
-  font-weight: 550;
 }
 nav a:last-child {
   border: 1px solid;
@@ -126,22 +113,26 @@ nav svg {
 }
 h1,
 h2 {
-  font: 400 clamp(60px, 8vw, 170px)/0.93 var(--display);
+  font-size: clamp(46px, 7.1vw, 145px);
+  font-weight: 650;
+  line-height: 1.04;
   margin: 0.24em 0;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.047em;
 }
 h2 {
-  font-size: clamp(50px, 5.7vw, 110px);
+  font-size: clamp(38px, 5.2vw, 100px);
 }
 h3 {
   letter-spacing: -0.045em;
-  font-size: 1.4em;
+  font-size: 1.38em;
+  font-weight: 600;
   line-height: 1.15;
   margin-bottom: 18px;
 }
 .subtitle {
   max-width: 24em;
-  font-size: clamp(17px, 1.55vw, 32px);
+  text-wrap: balance;
+  font-size: clamp(16px, 1.44vw, 28px);
 }
 .action {
   display: inline-flex;
@@ -153,7 +144,6 @@ h3 {
   background: var(--ink);
   color: var(--paper);
   font-size: 15px;
-  font-weight: 600;
 }
 .action svg {
   transition: transform 0.3s;
@@ -200,7 +190,6 @@ article {
 .field {
   --paper: #f6f3e8;
   --ink: #213d2d;
-  --display: Georgia, serif;
 }
 .field .cover {
   color: var(--paper);
@@ -238,7 +227,6 @@ article {
 .coffee {
   --paper: #fff1cf;
   --ink: #9e270d;
-  --display: Inter, sans-serif;
 }
 .coffee .art,
 .standard .art {
@@ -247,8 +235,8 @@ article {
 .coffee .wordmark,
 .coffee h1,
 .coffee h2 {
-  font-weight: 890;
-  letter-spacing: -0.082em;
+  font-weight: 800;
+  letter-spacing: -0.051em;
 }
 .coffee .wordmark span {
   margin-left: 5px;
@@ -264,8 +252,8 @@ article {
   color: var(--paper);
 }
 .coffee h1 {
-  font-size: clamp(68px, 7.7vw, 160px);
-  width: 5.2em;
+  font-size: clamp(45px, 6.65vw, 139px);
+  width: 5.85em;
   max-width: 100%;
 }
 .coffee .art img {
@@ -279,7 +267,6 @@ article {
 .standard {
   --paper: #f1e7d4;
   --ink: #1a1917;
-  --display: Georgia, serif;
 }
 .standard .cover {
   color: var(--paper);
@@ -296,7 +283,7 @@ article {
   background: var(--ink);
 }
 .standard h1 {
-  font-size: clamp(60px, 7.3vw, 145px);
+  font-size: clamp(44px, 6.6vw, 134px);
 }
 .standard .copy > div {
   width: 53%;
@@ -313,15 +300,14 @@ article {
 .excavation {
   --paper: #faf9f6;
   --ink: #1c1b1a;
-  --display: Oswald, sans-serif;
 }
 .excavation .wordmark,
 .excavation h1,
 .excavation h2 {
   text-transform: uppercase;
-  font-weight: 640;
-  letter-spacing: -0.036em;
-  line-height: 1.02;
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
 }
 .excavation .wordmark {
   display: flex;
@@ -347,10 +333,10 @@ article {
   object-position: center 55%;
 }
 .excavation h1 {
-  font-size: clamp(60px, 6.4vw, 136px);
+  font-size: clamp(36px, 4.85vw, 102px);
 }
 .excavation .copy > div {
-  width: 58%;
+  width: 66%;
 }
 .excavation .action,
 .excavation nav a:last-child {
@@ -382,7 +368,7 @@ article {
     padding: 10px 14px;
   }
   .wordmark {
-    font-size: clamp(19px, 5.7vw, 28px);
+    font-size: clamp(17px, 5.2vw, 28px);
   }
   .copy {
     min-height: 540px;
@@ -392,7 +378,7 @@ article {
     width: 100%;
   }
   .cover h1 {
-    font-size: clamp(52px, 14.5vw, 88px);
+    font-size: clamp(42px, 13.4vw, 86px);
   }
   .art img {
     object-position: center;
@@ -448,15 +434,13 @@ article {
     animation: lift 0.6s both;
   }
 }
-.excavation h1 {
-  text-wrap: balance;
-}
-.excavation .copy > div {
-  width: 66%;
-}
 @media (max-width: 760px) {
-  .excavation .copy > div {
-    width: 100%;
+  .excavation .wordmark {
+    font-size: clamp(14px, 4.45vw, 25px);
+    gap: 6px;
+  }
+  .excavation .cover h1 {
+    font-size: clamp(34px, 10.2vw, 72px);
   }
   .excavation h1 br {
     display: none;
