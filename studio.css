@@ -978,25 +978,22 @@ form :user-invalid {
 .feedback:empty {
   display: none;
 }
-footer .wrap {
-  border-top: 1px solid #35383f;
-  padding-block: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
+.help a {
+  display: inline-block;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding-block: 3px;
+  font-weight: 500;
 }
-footer .wrap > span {
-  color: #bcbfc9;
+.help a:hover {
+  color: #abcfff;
 }
-footer a:last-child {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-}
-footer svg {
-  transform: rotate(180deg);
+.help svg {
+  width: 1em;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.16em;
 }
 
 /* Responsive layouts */
@@ -1370,14 +1367,6 @@ footer svg {
   }
   #contact .split {
     gap: 48px;
-  }
-  footer .wrap {
-    flex-wrap: wrap;
-    row-gap: 22px;
-  }
-  footer .wrap > span {
-    width: 100%;
-    order: 2;
   }
 }
 @media (max-width: 560px) {

@@ -15,7 +15,13 @@ node --check sculpture.js
 git diff --check
 ```
 
-The Python checks verify local links and fragment targets, asset references, project-type options, inquiry destination, and canonical domain. The scripts use the standard library.
+The Python checks verify local links and fragment targets, asset references, project-type options, inquiry destination, policy navigation, draft status and the canonical domain. The scripts use the standard library.
+
+## Policy drafts
+
+Keep `privacy.html`, `terms.html` and `confidentiality.html` on the development branch pending approval. The review labels, `noindex` directives and sitemap exclusions are editorial safeguards. Access to the private preview is controlled separately. Do not publish this branch before approval.
+
+The three pages share `policy.css`. Every studio and concept footer uses `footer.css`. The privacy link in the inquiry opens in a new tab to preserve form entries. The GitHub, Google and Stripe notices are external links only. There is no integrated checkout. Recheck the privacy disclosures whenever the inquiry flow, hosting, payments, storage or tracking change.
 
 ## Editing the site
 

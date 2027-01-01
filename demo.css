@@ -36,15 +36,13 @@ svg {
   vertical-align: middle;
 }
 aside,
-footer,
 header,
-nav {
+header nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-aside,
-footer {
+aside {
   color: white;
   background: #080a0f;
   font-size: 13px;
@@ -73,16 +71,16 @@ header {
   line-height: 1.1;
   letter-spacing: -0.05em;
 }
-nav {
+header nav {
   gap: 3vw;
   font-size: 15px;
 }
-nav a:last-child {
+header nav a:last-child {
   border: 1px solid;
   border-radius: 80px;
   padding: 0.6em 1.4em;
 }
-nav svg {
+header nav svg {
   margin-left: 0.6em;
 }
 .art {
@@ -242,12 +240,12 @@ article {
   margin-left: 5px;
   font-weight: 400;
 }
-.coffee nav {
+.coffee header nav {
   background: var(--paper);
   padding: 5px 5px 5px 22px;
   border-radius: 99px;
 }
-.coffee nav a:last-child {
+.coffee header nav a:last-child {
   background: var(--ink);
   color: var(--paper);
 }
@@ -276,10 +274,10 @@ article {
   left: 47%;
   mask-image: linear-gradient(90deg, transparent, #000 38%);
 }
-.standard nav {
+.standard header nav {
   text-shadow: 0 1px 8px #000;
 }
-.standard nav a:last-child {
+.standard header nav a:last-child {
   background: var(--ink);
 }
 .standard h1 {
@@ -339,7 +337,7 @@ article {
   width: 66%;
 }
 .excavation .action,
-.excavation nav a:last-child {
+.excavation header nav a:last-child {
   color: var(--ink);
   background: #ffb300;
   border-radius: 0;
@@ -347,8 +345,7 @@ article {
 }
 
 @media (max-width: 760px) {
-  aside,
-  footer {
+  aside {
     font-size: 12px;
   }
   aside a span {
@@ -358,13 +355,13 @@ article {
     height: 78px;
     gap: 5px;
   }
-  nav {
+  header nav {
     font-size: 13px;
   }
-  nav a:not(:last-child) {
+  header nav a:not(:last-child) {
     display: none;
   }
-  nav a:last-child {
+  header nav a:last-child {
     padding: 10px 14px;
   }
   .wordmark {
@@ -383,7 +380,7 @@ article {
   .art img {
     object-position: center;
   }
-  .coffee nav {
+  .coffee header nav {
     padding: 0;
   }
   .coffee .art {
@@ -407,7 +404,7 @@ article {
     align-items: end;
     padding-top: 225px;
   }
-  .standard nav a:last-child {
+  .standard header nav a:last-child {
     background: var(--ink);
   }
   .excavation .art,

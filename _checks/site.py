@@ -7,6 +7,14 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
+POLICIES = {"privacy.html", "terms.html", "confidentiality.html"}
+PROVIDER_NOTICES = {
+    "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+    "https://policies.google.com/privacy",
+    "https://stripe.com/privacy",
+}
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -14,10 +22,37 @@ class Page(HTMLParser):
         self.links = []
         self.fields = set()
         self.types = set()
+        self.in_footer = False
+        self.in_form = False
+        self.footer_links = set()
+        self.form_links = set()
+        self.provider_links = set()
+        self.noindex = False
         self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_endtag(self, tag):
+        if tag == "footer":
+            self.in_footer = False
+        if tag == "form":
+            self.in_form = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "footer":
+            self.in_footer = True
+        if tag == "form":
+            self.in_form = True
+        if tag == "meta" and attrs.get("name") == "robots":
+            self.noindex = "noindex" in attrs["content"]
+        if tag == "a":
+            href = attrs.get("href")
+            if self.in_footer:
+                self.footer_links.add(href)
+            if self.in_form:
+                self.form_links.add(href)
+            # Only ordinary links may point to the providers, never embedded resources.
+            if href in PROVIDER_NOTICES:
+                self.provider_links.add(attrs.pop("href"))
         if "id" in attrs:
             self.ids.append(attrs["id"])
         if tag in {"input", "textarea", "select"} and "name" in attrs:
@@ -62,8 +97,23 @@ class Site(unittest.TestCase):
         page = self.pages["index.html"]
         self.assertEqual(page.fields, {"name", "business", "email", "type", "budget", "project"})
         self.assertIn("mailto:kestrelandloom@gmail.com", page.links)
+        self.assertIn("privacy.html", page.form_links)
         for name in page.types:
             self.assertIn(f"<option>{name}</option>", self.home)
+
+    def test_policy_navigation(self):
+        for file, page in self.pages.items():
+            if "top" in page.ids:
+                self.assertTrue(POLICIES <= page.footer_links, file)
+            notices = PROVIDER_NOTICES if file == "privacy.html" else set()
+            self.assertEqual(page.provider_links, notices, file)
+
+    def test_policy_drafts(self):
+        sitemap = Path("sitemap.xml").read_text()
+        for file in POLICIES:
+            self.assertTrue(self.pages[file].noindex, file)
+            self.assertNotIn(file, sitemap)
+            self.assertIn("Draft for review", Path(file).read_text(encoding="utf-8"))
 
     def test_domain(self):
         self.assertEqual(Path("CNAME").read_text().strip(), "kestrelandloom.com")
