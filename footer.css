@@ -1,0 +1,81 @@
+/* Shared studio navigation, including the return bars on the concepts. */
+footer .wrap,
+.concept-footer {
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+}
+footer .wrap {
+  display: grid;
+  grid-template-columns: auto auto;
+  border-top: 1px solid #35383f;
+  padding-block: clamp(26px, 3vw, 50px);
+}
+footer .wrap > span {
+  color: #bcbfc9;
+}
+footer .to-top {
+  justify-self: end;
+}
+footer .to-top,
+.concept-footer > a,
+.policies a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+footer svg {
+  transform: rotate(180deg);
+}
+.concept-footer {
+  display: flex;
+  flex-wrap: wrap;
+  color: white;
+  background: #080a0f;
+  padding: 18px 5%;
+}
+.policies {
+  display: flex;
+  gap: 0 clamp(18px, 2.3vw, 42px);
+  color: #e2e3e6;
+  flex-wrap: wrap;
+}
+.policies a:is(:hover, :focus-visible, [aria-current]),
+footer .to-top:hover {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #69a6ff;
+  text-underline-offset: 5px;
+}
+@media (max-width: 900px) {
+  .concept-footer .policies {
+    order: 1;
+    width: 100%;
+    border-top: 1px solid #35383f;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 760px) {
+  footer .wrap > span,
+  footer .policies {
+    grid-column: 1 / -1;
+  }
+  footer .wrap > span {
+    order: 1;
+  }
+  .policies {
+    width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .policies {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .concept-footer {
+    gap: 8px;
+    font-size: 13px;
+  }
+}

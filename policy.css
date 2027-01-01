@@ -1,0 +1,210 @@
+/* Keep the studio cover compact and give long passages a shorter line length. */
+.header .wrap {
+  display: flex;
+  justify-content: space-between;
+}
+.header .btn svg {
+  transform: rotate(90deg);
+}
+.header .btn:hover svg {
+  transform: translateX(-3px) rotate(90deg);
+}
+.policy-cover {
+  overflow: clip;
+}
+.policy-cover .wrap {
+  position: relative;
+  padding-block: clamp(50px, 5.8vw, 100px) clamp(60px, 6.5vw, 112px);
+}
+.policy-cover picture {
+  width: 42%;
+  position: absolute;
+  right: -6%;
+  top: 14%;
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+.kicker span {
+  color: #bcbfc9;
+  border-left: 1px solid #525865;
+  margin-left: 6px;
+  padding-left: 17px;
+  letter-spacing: 0.055em;
+}
+.policy-cover .intro {
+  margin-bottom: 0;
+  max-width: min(57%, 31em);
+}
+.reading {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  gap: 10%;
+  align-items: start;
+  padding-block: clamp(60px, 6.3vw, 104px) var(--section);
+}
+.contents {
+  border: 0;
+}
+.contents summary {
+  padding: 0 35px 16px 0;
+  font-size: clamp(18px, 1.5vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+.contents[open] summary {
+  color: var(--ink);
+}
+.contents summary::before,
+.contents summary::after {
+  top: calc(50% - 8px);
+  color: var(--blue);
+}
+.contents nav {
+  padding: 14px 6px;
+}
+.contents a {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  min-height: 46px;
+  padding-block: 11px;
+  font-size: clamp(14px, 1.09vw, 18px);
+  color: var(--gray);
+  transition: color 0.2s;
+}
+.contents a span {
+  color: #0055da;
+  font-size: 0.87em;
+  font-variant-numeric: tabular-nums;
+}
+.contents a:focus-visible {
+  outline-offset: 2px;
+}
+.contents a:is(:hover, :focus-visible),
+.contents summary:hover {
+  color: #0055da;
+}
+.policy-text {
+  max-width: 43em;
+  font-size: clamp(16px, 1.27vw, 20px);
+  line-height: 1.72;
+  color: var(--gray);
+  letter-spacing: -0.014em;
+  overflow-wrap: anywhere;
+}
+.policy-text section {
+  scroll-margin-top: 32px;
+}
+.policy-text section + section {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(36px, 3.5vw, 60px);
+  padding-top: clamp(36px, 3.5vw, 60px);
+}
+.policy-text h2 {
+  margin-top: 0;
+  font-size: clamp(26px, 2.4vw, 42px);
+  line-height: 1.2;
+  color: var(--ink);
+  letter-spacing: -0.041em;
+}
+.policy-text :target h2 {
+  color: #0055da;
+}
+.policy-text p {
+  margin-top: 1em;
+  text-wrap: pretty;
+}
+.policy-text a {
+  color: #0055da;
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+.policy-text a:hover {
+  color: var(--ink);
+}
+@media (min-width: 821px) and (min-height: 680px) {
+  .contents {
+    position: sticky;
+    top: calc(var(--header) + 32px);
+    max-height: calc(100dvh - var(--header) - 64px);
+    overflow: auto;
+    padding: 8px;
+    margin: -8px;
+  }
+}
+@media (max-width: 820px) {
+  .reading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 26px;
+  }
+  .contents summary {
+    padding-top: 5px;
+    padding-bottom: 26px;
+  }
+  .contents summary::before,
+  .contents summary::after {
+    top: calc(50% - 10px);
+  }
+  .contents nav {
+    border-bottom: 1px solid var(--line);
+  }
+  .policy-cover picture {
+    top: 28%;
+  }
+}
+@media (max-width: 760px) {
+  .policy-cover .wrap {
+    padding-block: 42px 50px;
+  }
+  .policy-cover picture {
+    display: none;
+  }
+  .policy-cover .intro {
+    max-width: 32em;
+  }
+  h1 {
+    font-size: clamp(36px, 8.7vw, 60px);
+  }
+  .kicker span {
+    padding-left: 10px;
+    margin-left: 2px;
+  }
+}
+@media (max-width: 380px) {
+  .kicker {
+    font-size: 10px;
+    letter-spacing: 0.055em;
+  }
+}
+@media print {
+  :root {
+    --pad: 0px;
+    --section: 0px;
+  }
+  .header, footer, .policy-cover picture, .contents {
+    display: none;
+  }
+  .policy-cover .wrap, .reading {
+    display: block;
+    padding-block: 12pt;
+  }
+  .dark, .intro, .kicker span, .policy-text, .policy-text :target h2 {
+    color: black;
+    background: white;
+  }
+  .policy-cover .intro, .policy-text {
+    max-width: none;
+    font-size: 11pt;
+  }
+  h1 {
+    font-size: 25pt;
+  }
+  .policy-text h2 {
+    font-size: 16pt;
+    break-after: avoid;
+  }
+  .policy-text section + section {
+    padding-top: 14pt;
+    margin-top: 14pt;
+  }
+}
