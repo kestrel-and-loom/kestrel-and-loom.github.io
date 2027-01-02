@@ -174,6 +174,8 @@ function sculpture() {
   function fallback() {
     visible = false;
     canvas.tabIndex = -1;
+    canvas.setAttribute('aria-label', 'Blue 3D sculpture.');
+    canvas.removeAttribute('aria-keyshortcuts');
     hero.classList.remove('interactive', 'rendered', 'moving');
   }
   new ResizeObserver(() => {
@@ -195,6 +197,8 @@ function sculpture() {
   });
   updateMotion();
   canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', 'Blue 3D sculpture. Drag or use arrow keys to rotate. Home resets the view.');
+  canvas.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Home');
   canvas.addEventListener('webglcontextlost', fallback);
   canvas.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;

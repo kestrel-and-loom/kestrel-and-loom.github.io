@@ -2,6 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action mailto:" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>KESTREL — Custom Web Design &amp; Development Studio</title>
     <meta
@@ -22,6 +25,11 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="KESTREL — Built to stand out. Designed to grow." />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="twitter:title" content="KESTREL — Custom Web Design &amp; Development Studio" />
+    <meta name="twitter:description" content="Explore web design concepts, starting prices and ongoing website care for small businesses." />
+    <meta name="twitter:image" content="https://kestrelandloom.com/assets/share.jpg" />
+    <meta name="twitter:image:alt" content="KESTREL — Built to stand out. Designed to grow." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.png" />
     <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin />
@@ -29,36 +37,7 @@
     <link rel="stylesheet" href="studio.css" />
     <link rel="stylesheet" href="footer.css" />
     <noscript>
-      <style>
-        @media (max-width: 930px) {
-          .header {
-            position: static;
-          }
-          .header .wrap {
-            height: auto;
-            padding-block: 16px;
-            flex-wrap: wrap;
-          }
-          .menu {
-            display: none;
-          }
-          #nav {
-            position: static;
-            visibility: visible;
-            opacity: 1;
-            order: 2;
-            display: flex;
-            flex-wrap: wrap;
-            padding: 0;
-            gap: 0 18px;
-          }
-          #nav a {
-            font-size: 15px;
-            border: none;
-            padding-block: 8px;
-          }
-        }
-      </style>
+      <link rel="stylesheet" href="noscript.css" />
     </noscript>
     <script src="sculpture.js" defer></script>
     <script src="studio.js" defer></script>
@@ -67,6 +46,9 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "KESTREL",
+        "@id": "https://kestrelandloom.com/#studio",
+        "description": "Independent web design, development and ongoing website care for small and growing businesses.",
+        "image": "https://kestrelandloom.com/assets/share.jpg",
         "alternateName": "Kestrel & Loom",
         "url": "https://kestrelandloom.com/",
         "email": "kestrelandloom@gmail.com",
@@ -130,7 +112,7 @@
             <canvas
               id="knot"
               role="img"
-              aria-label="Blue 3D sculpture. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+              aria-label="Blue 3D sculpture."></canvas>
           </div>
           <button id="motion" type="button" aria-label="Pause animation">
             <svg aria-hidden="true" viewBox="0 0 20 20">
@@ -165,7 +147,7 @@
         <div class="projects">
           <a class="project field reveal" href="form-and-field.html">
             <div class="stage">
-              <img loading="lazy" src="assets/projects/field-wide.webp" width="1190" height="690" alt="" />
+              <img loading="lazy" decoding="async" fetchpriority="low" src="assets/projects/field-wide.webp" width="1190" height="690" alt="" />
               <span class="open-demo">Open demo <svg aria-hidden="true"><use href="#arrow" /></svg></span>
             </div>
             <div class="caption">
@@ -176,7 +158,7 @@
           </a>
           <a class="project coffee reveal" href="sunday-coffee.html">
             <div class="stage">
-              <img loading="lazy" src="assets/projects/coffee-wide.webp" width="1190" height="690" alt="" />
+              <img loading="lazy" decoding="async" fetchpriority="low" src="assets/projects/coffee-wide.webp" width="1190" height="690" alt="" />
               <span class="open-demo">Open demo <svg aria-hidden="true"><use href="#arrow" /></svg></span>
             </div>
             <div class="caption">
@@ -187,7 +169,7 @@
           </a>
           <a class="project standard reveal" href="standard-barbershop.html">
             <div class="stage">
-              <img loading="lazy" src="assets/projects/standard-wide.webp" width="1190" height="690" alt="" />
+              <img loading="lazy" decoding="async" fetchpriority="low" src="assets/projects/standard-wide.webp" width="1190" height="690" alt="" />
               <span class="open-demo">Open demo <svg aria-hidden="true"><use href="#arrow" /></svg></span>
             </div>
             <div class="caption">
@@ -198,7 +180,7 @@
           </a>
           <a class="project excavation reveal" href="excavation-demo.html">
             <div class="stage">
-              <img loading="lazy" src="assets/projects/excavation-wide.webp" width="1190" height="690" alt="" />
+              <img loading="lazy" decoding="async" fetchpriority="low" src="assets/projects/excavation-wide.webp" width="1190" height="690" alt="" />
               <span class="open-demo">Open demo <svg aria-hidden="true"><use href="#arrow" /></svg></span>
             </div>
             <div class="caption">

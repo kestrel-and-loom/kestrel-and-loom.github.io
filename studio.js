@@ -28,11 +28,17 @@ function setupNavigation() {
   matchMedia('(max-width: 930px)').addEventListener('change', () => setExpanded(false));
 
   const links = [...nav.querySelectorAll('a')];
+  const active = new Set();
   const tracker = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        const link = links.find((item) => item.hash === '#' + entry.target.id);
-        if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+        if (entry.isIntersecting) active.add(entry.target.id);
+        else active.delete(entry.target.id);
+      }
+      // Two adjacent sections can both cross the observation band.
+      const current = links.find((link) => active.has(link.hash.slice(1)));
+      for (const link of links) {
+        if (link === current) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
     },
@@ -185,16 +191,28 @@ function setupMotion() {
 
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
   document.querySelectorAll('.btn').forEach((button) => {
-    button.addEventListener('pointermove', (event) => {
-      if (!fine.matches || reducedMotion.matches) return;
+    let frame = 0;
+    let pointer;
+    function move() {
+      frame = 0;
       const rect = button.getBoundingClientRect();
-      button.style.setProperty('--mx', (event.clientX - rect.left - rect.width / 2) * 0.07 + 'px');
-      button.style.setProperty('--my', (event.clientY - rect.top - rect.height / 2) * 0.12 + 'px');
-    });
-    button.addEventListener('pointerleave', () => {
+      button.style.setProperty('--mx', (pointer.clientX - rect.left - rect.width / 2) * 0.07 + 'px');
+      button.style.setProperty('--my', (pointer.clientY - rect.top - rect.height / 2) * 0.12 + 'px');
+    }
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
       button.style.removeProperty('--mx');
       button.style.removeProperty('--my');
+    }
+    button.addEventListener('pointermove', (event) => {
+      if (!fine.matches || reducedMotion.matches) return;
+      pointer = event;
+      if (!frame) frame = requestAnimationFrame(move);
     });
+    button.addEventListener('pointerleave', reset);
+    button.addEventListener('pointercancel', reset);
+    reducedMotion.addEventListener('change', reset);
   });
 }
 

@@ -298,6 +298,14 @@ h1 span {
 .sculpture canvas:active {
   cursor: grabbing;
 }
+/* Before the first rotation the canvas itself is transparent. */
+.sculpture:has(canvas:focus-visible) {
+  outline: 3px solid #8cc8ff;
+  border-radius: 50%;
+}
+.sculpture:has(canvas:focus-visible) canvas {
+  outline: none;
+}
 .rendered canvas {
   opacity: 1;
 }
