@@ -447,3 +447,21 @@ article {
     min-height: max(660px, calc(100svh - 122px));
   }
 }
+
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 12px;
+  background: var(--paper);
+  transform: translateY(-150%);
+}
+.skip:focus {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .action svg {
+    transition: none;
+  }
+}

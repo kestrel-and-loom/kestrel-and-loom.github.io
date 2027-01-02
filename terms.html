@@ -2,6 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Terms of Service — KESTREL</title>
     <meta name="description" content="These terms cover your use of the Kestrel &amp; Loom website. A separate agreement sets the terms for client work." />
@@ -40,7 +43,7 @@
           <p class="intro">These terms cover your use of the Kestrel &amp; Loom website. A separate agreement sets the terms for client work.</p>
           <picture>
             <source type="image/avif" srcset="assets/art/knot-small.avif" />
-            <img src="assets/art/knot.webp" width="1160" height="1160" alt="" />
+            <img loading="lazy" src="assets/art/knot.webp" width="1160" height="1160" alt="" />
           </picture>
         </div>
       </div>
@@ -57,9 +60,7 @@
             <a href="#agreements"><span aria-hidden="true">07</span>Signed client agreements</a>
           </nav>
         </details>
-        <script>
-          if (matchMedia('(max-width: 820px)').matches) document.querySelector('.contents').open = false;
-        </script>
+        <script src="policy.js"></script>
         <div class="policy-text">
           <section id="use">
             <h2>Using this website</h2>

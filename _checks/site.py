@@ -5,6 +5,7 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 
 POLICIES = {"privacy.html", "terms.html", "confidentiality.html"}
@@ -28,6 +29,8 @@ class Page(HTMLParser):
         self.form_links = set()
         self.provider_links = set()
         self.noindex = False
+        self.metadata = {}
+        self.refresh = None
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_endtag(self, tag):
@@ -44,6 +47,12 @@ class Page(HTMLParser):
             self.in_form = True
         if tag == "meta" and attrs.get("name") == "robots":
             self.noindex = "noindex" in attrs["content"]
+        if tag == "meta" and "content" in attrs:
+            key = attrs.get("name") or attrs.get("property") or attrs.get("http-equiv")
+            self.metadata[key] = attrs["content"]
+            if key == "refresh":
+                self.refresh = attrs["content"].split("url=")[1]
+                self.links.append(self.refresh)
         if tag == "a":
             href = attrs.get("href")
             if self.in_footer:
@@ -64,7 +73,7 @@ class Page(HTMLParser):
                 self.links.append(attrs[key])
         if "srcset" in attrs:
             self.links.extend(item.split()[0] for item in attrs["srcset"].split(","))
-        if attrs.get("property") == "og:image":
+        if attrs.get("property") == "og:image" or attrs.get("name") == "twitter:image":
             self.links.append(attrs["content"])
 
 
@@ -119,6 +128,34 @@ class Site(unittest.TestCase):
         self.assertEqual(Path("CNAME").read_text().strip(), "kestrelandloom.com")
         data = re.search(r'application/ld\+json">(.*?)</script>', self.home, re.S)
         self.assertEqual(json.loads(data.group(1))["url"], "https://kestrelandloom.com/")
+
+    def test_public_metadata(self):
+        locations = ElementTree.parse("sitemap.xml").findall(".//{*}loc")
+        self.assertEqual([node.text for node in locations], ["https://kestrelandloom.com/"])
+        for file, page in self.pages.items():
+            self.assertEqual(page.noindex, file != "index.html", file)
+            if page.refresh:
+                self.assertIn(page.refresh, {"index.html", "index.html#work"})
+                continue
+            self.assertTrue(page.metadata.get("description"), file)
+            if file not in POLICIES:
+                for key in ("og:title", "og:description", "og:image", "og:image:alt", "twitter:card"):
+                    self.assertTrue(page.metadata.get(key), (file, key))
+                self.assertTrue(page.metadata["og:image"].startswith("https://kestrelandloom.com/"))
+
+    def test_security_policy(self):
+        for file, page in self.pages.items():
+            policy = page.metadata["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", policy)
+            self.assertIn("base-uri 'none'", policy)
+            self.assertNotIn("unsafe-", policy)
+            self.assertIn("form-action mailto:" if file == "index.html" else "form-action 'none'", policy)
+
+    def test_price_points(self):
+        prices = re.findall(r'<span class="price"><small>From</small> (\$[\d,]+)(<small>/month</small>)?', self.home)
+        self.assertEqual([(price, bool(month)) for price, month in prices],
+                         [("$750", False), ("$1,500", False), ("$2,500", False),
+                          ("$49", True), ("$199", True)])
 
 
 if __name__ == "__main__":

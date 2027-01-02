@@ -129,6 +129,7 @@ function sculpture() {
   const motion = document.querySelector('#motion');
   const hero = document.querySelector('.hero');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
   const gl = canvas.getContext('webgl2', { antialias: true, powerPreference: 'low-power' });
   if (!gl) return;
   // Use a compositor animation for idle motion. Compile and draw the 3D
@@ -174,6 +175,8 @@ function sculpture() {
   function fallback() {
     visible = false;
     canvas.tabIndex = -1;
+    canvas.setAttribute('aria-label', 'Blue 3D sculpture.');
+    canvas.removeAttribute('aria-keyshortcuts');
     hero.classList.remove('interactive', 'rendered', 'moving');
   }
   new ResizeObserver(() => {
@@ -195,6 +198,8 @@ function sculpture() {
   });
   updateMotion();
   canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', 'Blue 3D sculpture. Drag or use arrow keys to rotate. Home resets the view.');
+  canvas.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Home');
   canvas.addEventListener('webglcontextlost', fallback);
   canvas.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;

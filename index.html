@@ -2,6 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action mailto:" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>KESTREL — Custom Web Design &amp; Development Studio</title>
     <meta
@@ -14,7 +17,7 @@
     <meta property="og:title" content="KESTREL — Custom Web Design &amp; Development Studio" />
     <meta
       property="og:description"
-      content="We design, build and manage websites that help businesses turn visitors into customers."
+      content="We design, build and manage websites that help small businesses get inquiries."
     />
     <meta property="og:url" content="https://kestrelandloom.com/" />
     <meta property="og:site_name" content="KESTREL" />
@@ -22,44 +25,18 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="KESTREL — Built to stand out. Designed to grow." />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="twitter:title" content="KESTREL — Custom Web Design &amp; Development Studio" />
+    <meta name="twitter:description" content="Explore web design concepts, starting prices and ongoing website care for small businesses." />
+    <meta name="twitter:image" content="https://kestrelandloom.com/assets/share.jpg" />
+    <meta name="twitter:image:alt" content="KESTREL — Built to stand out. Designed to grow." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/icon.png" />
     <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="type.css" />
     <link rel="stylesheet" href="studio.css" />
     <link rel="stylesheet" href="footer.css" />
-    <noscript>
-      <style>
-        @media (max-width: 930px) {
-          .header {
-            position: static;
-          }
-          .header .wrap {
-            height: auto;
-            padding-block: 16px;
-            flex-wrap: wrap;
-          }
-          .menu {
-            display: none;
-          }
-          #nav {
-            position: static;
-            visibility: visible;
-            opacity: 1;
-            order: 2;
-            display: flex;
-            flex-wrap: wrap;
-            padding: 0;
-            gap: 0 18px;
-          }
-          #nav a {
-            font-size: 15px;
-            border: none;
-            padding-block: 8px;
-          }
-        }
-      </style>
-    </noscript>
+    <link rel="stylesheet" href="noscript.css" media="(max-width: 930px)" />
     <script src="sculpture.js" defer></script>
     <script src="studio.js" defer></script>
     <script type="application/ld+json">
@@ -67,6 +44,9 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "KESTREL",
+        "@id": "https://kestrelandloom.com/#studio",
+        "description": "Independent web design, development and ongoing website care for small and growing businesses.",
+        "image": "https://kestrelandloom.com/assets/share.jpg",
         "alternateName": "Kestrel & Loom",
         "url": "https://kestrelandloom.com/",
         "email": "kestrelandloom@gmail.com",
@@ -112,7 +92,7 @@
               <svg aria-hidden="true"><use href="#spark" /></svg>Independent digital studio
             </p>
             <h1 id="intro">Built to stand out.<br />Designed to <span>grow.</span></h1>
-            <p class="intro">We design, build, and manage custom websites that turn visitors into customers.</p>
+            <p class="intro">We design, build and manage websites that help small businesses get inquiries.</p>
             <div class="actions">
               <a class="btn" href="#contact">Start a project <svg aria-hidden="true"><use href="#arrow" /></svg></a>
               <a class="btn outline" href="#work">View our work <svg aria-hidden="true"><use href="#down" /></svg></a>
@@ -130,23 +110,14 @@
             <canvas
               id="knot"
               role="img"
-              aria-label="Blue 3D sculpture. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+              aria-label="Blue 3D sculpture."></canvas>
           </div>
-          <div class="hero-foot">
-            <a href="#work" class="explore"><svg aria-hidden="true"><use href="#down" /></svg>Scroll to explore</a>
-            <div class="art-tools">
-              <span><svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path
-                    d="M20 9c1.3.8 2 1.7 2 3 0 2.6-4.5 4.5-10 4.5S2 14.6 2 12s4.5-4.5 10-4.5h3m-3-3 3 3-3 3"
-                  /></svg>Drag to rotate</span>
-              <button id="motion" type="button" aria-label="Pause animation">
-                <svg aria-hidden="true" viewBox="0 0 20 20">
-                  <path class="pause" d="M7 5v10m6-10v10" />
-                  <path class="play" fill="currentColor" d="m7 5 8 5-8 5Z" />
-                </svg>
-              </button>
-            </div>
-          </div>
+          <button id="motion" type="button" aria-label="Pause animation">
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <path class="pause" d="M7 5v10m6-10v10" />
+              <path class="play" fill="currentColor" d="m7 5 8 5-8 5Z" />
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -174,7 +145,7 @@
         <div class="projects">
           <a class="project field reveal" href="form-and-field.html">
             <div class="stage">
-              <img loading="lazy" src="assets/projects/field-wide.webp" width="1190" height="690" alt="" />
+              <img loading="lazy" decoding="async" fetchpriority="low" src="assets/projects/field-wide.webp" width="1190" height="690" alt="" />
               <span class="open-demo">Open demo <svg aria-hidden="true"><use href="#arrow" /></svg></span>
             </div>
             <div class="caption">
@@ -185,7 +156,7 @@
           </a>
           <a class="project coffee reveal" href="sunday-coffee.html">
             <div class="stage">
-              <img loading="lazy" src="assets/projects/coffee-wide.webp" width="1190" height="690" alt="" />
+              <img loading="lazy" decoding="async" fetchpriority="low" src="assets/projects/coffee-wide.webp" width="1190" height="690" alt="" />
               <span class="open-demo">Open demo <svg aria-hidden="true"><use href="#arrow" /></svg></span>
             </div>
             <div class="caption">
@@ -196,7 +167,7 @@
           </a>
           <a class="project standard reveal" href="standard-barbershop.html">
             <div class="stage">
-              <img loading="lazy" src="assets/projects/standard-wide.webp" width="1190" height="690" alt="" />
+              <img loading="lazy" decoding="async" fetchpriority="low" src="assets/projects/standard-wide.webp" width="1190" height="690" alt="" />
               <span class="open-demo">Open demo <svg aria-hidden="true"><use href="#arrow" /></svg></span>
             </div>
             <div class="caption">
@@ -207,7 +178,7 @@
           </a>
           <a class="project excavation reveal" href="excavation-demo.html">
             <div class="stage">
-              <img loading="lazy" src="assets/projects/excavation-wide.webp" width="1190" height="690" alt="" />
+              <img loading="lazy" decoding="async" fetchpriority="low" src="assets/projects/excavation-wide.webp" width="1190" height="690" alt="" />
               <span class="open-demo">Open demo <svg aria-hidden="true"><use href="#arrow" /></svg></span>
             </div>
             <div class="caption">
@@ -385,13 +356,13 @@
             <div id="sites">
               <a class="plan" href="#contact" data-type="New website" data-plan="Starter website">
                 <h3>Starter website</h3>
-                <p>A focused introduction to your business and a clear way to get in touch.</p>
+                <p>Introduce your business, explain what you offer and make it easy to contact you.</p>
                 <span class="price"><small>From</small> $750</span>
                 <svg aria-hidden="true"><use href="#arrow" /></svg>
               </a>
               <a class="plan" href="#contact" data-type="New website" data-plan="Professional website">
                 <h3>Professional website</h3>
-                <p>For businesses that need room to explain services, show work, or attract inquiries.</p>
+                <p>Show your work, explain individual services and guide visitors to a quote request.</p>
                 <span class="price"><small>From</small> $1,500</span>
                 <svg aria-hidden="true"><use href="#arrow" /></svg>
               </a>
@@ -418,8 +389,8 @@
             </div>
           </div>
           <p class="terms">
-            These are estimates. Your quote depends on the scope of work. <a href="#contact">Let’s talk</a> about a
-            custom quote or payment arrangements.
+            Your quote depends on the work involved. Ongoing care is optional.
+            <a href="#contact">Ask Max</a> about a custom quote or payment arrangements.
           </p>
         </div>
       </section>
@@ -470,15 +441,17 @@
           <details>
             <summary>Do you offer ongoing maintenance?</summary>
             <p>
-              Yes. Basic maintenance starts at $49 a month and premium management starts at $199 a month. We’ll
-              discuss the updates, checks, and support you want before agreeing on coverage.
+              Yes. Basic maintenance starts at $49 a month for routine checks and upkeep. Premium management
+              starts at $199 a month for sites that also need regular content edits. We’ll agree on what’s
+              included and how to request changes before care begins.
             </p>
           </details>
           <details>
             <summary>How do I get started?</summary>
             <p>
-              Send a <a href="#contact">project inquiry</a> with a little about your business, the problem you’re
-              trying to solve, and a rough budget. If you have a website already, include the link.
+              Send a <a href="#contact">project inquiry</a> with your main goal and a link to your current
+              site if you have one. Max will reply by email to discuss scope, timing and a quote.
+              Sending an inquiry doesn’t commit you to a purchase.
             </p>
           </details>
         </div>
@@ -491,7 +464,7 @@
               <svg aria-hidden="true"><use href="#spark" /></svg>Project inquiry
             </p>
             <h2 id="contact-title">Let’s talk<span>.</span></h2>
-            <p class="intro">Tell me about your business and what you’d like your website to do.</p>
+            <p class="intro">What should customers be able to do on your site? I’ll reply by email to discuss your goals and a quote.</p>
             <a class="email" href="mailto:kestrelandloom@gmail.com">kestrelandloom@gmail.com <svg aria-hidden="true"><use href="#arrow" /></svg></a>
           </div>
           <form
@@ -517,8 +490,8 @@
                 <option>Not sure yet</option>
               </select>
             </label>
-            <label>Estimated budget
-              <select name="budget" required>
+            <label>Estimated budget <span>(optional)</span>
+              <select name="budget">
                 <option value="">Select a range</option>
                 <option>Under $750</option>
                 <option>$750 – $1,499</option>
@@ -538,10 +511,10 @@
                 rows="4"
                 name="project"
                 maxlength="3000"
-                placeholder="What do you have in mind?"></textarea>
+                placeholder="What do you need, and when? Include your website link if you have one."></textarea>
             </label>
             <p class="wide help" id="how">
-              This opens a draft in your email app. Review it and press Send there to reach Max.
+              To reach Max, open the draft and press Send in your email app.
               Leave out passwords and payment details.
               <a href="privacy.html" target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy<svg aria-hidden="true"><use href="#arrow" /></svg></a>
             </p>
@@ -551,7 +524,7 @@
               </button>
               <button type="button" id="copy" hidden>Copy inquiry</button>
             </div>
-            <div class="wide feedback" role="status"></div>
+            <div class="wide feedback" role="status" aria-atomic="true"></div>
             <label class="wide manual" hidden>Copy your inquiry and email it to kestrelandloom@gmail.com<textarea readonly rows="7"></textarea>
             </label>
           </form>

@@ -143,15 +143,13 @@ svg {
 .btn.inverse:hover {
   background: #dbeaff;
 }
-.btn svg,
-.explore svg {
+.btn svg {
   transition: transform 0.34s var(--ease);
 }
 .btn:hover svg {
   transform: translate(3px, -3px);
 }
-.btn.outline:hover svg,
-.explore:hover svg {
+.btn.outline:hover svg {
   transform: translateY(3px);
 }
 
@@ -224,8 +222,8 @@ svg {
   flex-direction: column;
   justify-content: center;
   position: relative;
-  min-height: clamp(620px, calc(94svh - var(--header)), 920px);
-  padding: 64px 0 130px;
+  min-height: clamp(580px, calc(88svh - var(--header)), 860px);
+  padding: 64px 0;
 }
 .hero-copy {
   position: relative;
@@ -278,7 +276,7 @@ h1 span {
   position: absolute;
   width: min(43.6vw, 73svh, 775px);
   right: -4%;
-  top: 46.5%;
+  top: 50%;
   transform: translateY(-50%);
   aspect-ratio: 1;
 }
@@ -300,63 +298,42 @@ h1 span {
 .sculpture canvas:active {
   cursor: grabbing;
 }
+/* Before the first rotation the canvas itself is transparent. */
+.sculpture:has(canvas:focus-visible) {
+  outline: 3px solid #8cc8ff;
+  border-radius: 50%;
+}
+.sculpture:has(canvas:focus-visible) canvas {
+  outline: none;
+}
 .rendered canvas {
   opacity: 1;
 }
 .rendered .sculpture img {
   visibility: hidden;
 }
-.hero-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: absolute;
-  inset: auto 0 clamp(30px, 4.6vh, 65px);
-  color: #bcbfc9;
-  font-size: 13px;
-  letter-spacing: -0.01em;
-}
-.explore,
-.art-tools,
-.art-tools span {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.explore {
-  min-height: 44px;
-}
-.explore:hover {
-  color: white;
-}
-.explore svg {
-  width: 18px;
-  height: 18px;
-  color: white;
-}
-.art-tools {
-  gap: 22px;
-  visibility: hidden;
-}
-.interactive .art-tools {
-  visibility: visible;
-}
-.art-tools span svg {
-  width: 23px;
-  height: 23px;
-  stroke-width: 1.45;
-}
 #motion {
-  width: 42px;
-  height: 42px;
-  display: grid;
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: clamp(16px, 3vh, 32px);
+  width: 44px;
+  height: 44px;
   place-items: center;
+  border-radius: 50%;
+}
+.interactive #motion {
+  display: grid;
+}
+#motion svg {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
   border: 1px solid #ffffff4f;
   border-radius: 50%;
-  color: white;
   transition: border-color 0.25s;
 }
-#motion:hover {
+#motion:is(:hover, :focus-visible) svg {
   border-color: white;
 }
 #motion:not(.paused) .play,
@@ -976,7 +953,7 @@ form :user-invalid {
   line-height: 1.45;
 }
 .feedback:empty {
-  display: none;
+  position: absolute;
 }
 .help a {
   display: inline-block;
@@ -1016,7 +993,7 @@ form :user-invalid {
     max-width: 24em;
   }
   .hero .wrap {
-    min-height: clamp(560px, 69vw, 685px);
+    min-height: clamp(500px, 63vw, 625px);
   }
   .hero .btn {
     min-height: 52px;
@@ -1118,7 +1095,7 @@ form :user-invalid {
     display: none;
   }
   .hero .wrap {
-    min-height: 550px;
+    min-height: 490px;
   }
   .sculpture {
     right: -3.5%;
@@ -1226,19 +1203,10 @@ form :user-invalid {
     top: auto;
     right: auto;
     transform: none;
-    margin: 24px auto 4px;
+    margin: 24px auto 0;
   }
-  .hero-foot {
-    position: relative;
-    inset: auto;
-    font-size: 12px;
-  }
-  .art-tools {
-    gap: 12px;
-  }
-  .explore,
-  .art-tools span {
-    gap: 6px;
+  #motion {
+    bottom: 12px;
   }
   .section-head {
     flex-direction: column;
@@ -1401,9 +1369,6 @@ form :user-invalid {
   }
   .hero .actions {
     gap: 8px;
-  }
-  .art-tools span svg {
-    display: none;
   }
 }
 @media (max-width: 359px) {
