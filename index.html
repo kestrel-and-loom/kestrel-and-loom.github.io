@@ -17,7 +17,7 @@
     <meta property="og:title" content="KESTREL — Custom Web Design &amp; Development Studio" />
     <meta
       property="og:description"
-      content="We design, build and manage websites that help businesses turn visitors into customers."
+      content="We design, build and manage websites that help small businesses get inquiries."
     />
     <meta property="og:url" content="https://kestrelandloom.com/" />
     <meta property="og:site_name" content="KESTREL" />
@@ -36,9 +36,7 @@
     <link rel="stylesheet" href="type.css" />
     <link rel="stylesheet" href="studio.css" />
     <link rel="stylesheet" href="footer.css" />
-    <noscript>
-      <link rel="stylesheet" href="noscript.css" />
-    </noscript>
+    <link rel="stylesheet" href="noscript.css" media="(max-width: 930px)" />
     <script src="sculpture.js" defer></script>
     <script src="studio.js" defer></script>
     <script type="application/ld+json">
@@ -94,7 +92,7 @@
               <svg aria-hidden="true"><use href="#spark" /></svg>Independent digital studio
             </p>
             <h1 id="intro">Built to stand out.<br />Designed to <span>grow.</span></h1>
-            <p class="intro">We design, build, and manage custom websites that turn visitors into customers.</p>
+            <p class="intro">We design, build and manage websites that help small businesses get inquiries.</p>
             <div class="actions">
               <a class="btn" href="#contact">Start a project <svg aria-hidden="true"><use href="#arrow" /></svg></a>
               <a class="btn outline" href="#work">View our work <svg aria-hidden="true"><use href="#down" /></svg></a>
@@ -358,13 +356,13 @@
             <div id="sites">
               <a class="plan" href="#contact" data-type="New website" data-plan="Starter website">
                 <h3>Starter website</h3>
-                <p>A focused introduction to your business and a clear way to get in touch.</p>
+                <p>Introduce your business, explain what you offer and make it easy to contact you.</p>
                 <span class="price"><small>From</small> $750</span>
                 <svg aria-hidden="true"><use href="#arrow" /></svg>
               </a>
               <a class="plan" href="#contact" data-type="New website" data-plan="Professional website">
                 <h3>Professional website</h3>
-                <p>For businesses that need room to explain services, show work, or attract inquiries.</p>
+                <p>Show your work, explain individual services and guide visitors to a quote request.</p>
                 <span class="price"><small>From</small> $1,500</span>
                 <svg aria-hidden="true"><use href="#arrow" /></svg>
               </a>
@@ -391,8 +389,8 @@
             </div>
           </div>
           <p class="terms">
-            These are estimates. Your quote depends on the scope of work. <a href="#contact">Let’s talk</a> about a
-            custom quote or payment arrangements.
+            Your quote depends on the work involved. Ongoing care is optional.
+            <a href="#contact">Ask Max</a> about a custom quote or payment arrangements.
           </p>
         </div>
       </section>
@@ -443,15 +441,17 @@
           <details>
             <summary>Do you offer ongoing maintenance?</summary>
             <p>
-              Yes. Basic maintenance starts at $49 a month and premium management starts at $199 a month. We’ll
-              discuss the updates, checks, and support you want before agreeing on coverage.
+              Yes. Basic maintenance starts at $49 a month for routine checks and upkeep. Premium management
+              starts at $199 a month for sites that also need regular content edits. We’ll agree on what’s
+              included and how to request changes before care begins.
             </p>
           </details>
           <details>
             <summary>How do I get started?</summary>
             <p>
-              Send a <a href="#contact">project inquiry</a> with a little about your business, the problem you’re
-              trying to solve, and a rough budget. If you have a website already, include the link.
+              Send a <a href="#contact">project inquiry</a> with your main goal and a link to your current
+              site if you have one. Max will reply by email to discuss scope, timing and a quote.
+              Sending an inquiry doesn’t commit you to a purchase.
             </p>
           </details>
         </div>
@@ -464,7 +464,7 @@
               <svg aria-hidden="true"><use href="#spark" /></svg>Project inquiry
             </p>
             <h2 id="contact-title">Let’s talk<span>.</span></h2>
-            <p class="intro">Tell me about your business and what you’d like your website to do.</p>
+            <p class="intro">What should customers be able to do on your site? I’ll reply by email to discuss your goals and a quote.</p>
             <a class="email" href="mailto:kestrelandloom@gmail.com">kestrelandloom@gmail.com <svg aria-hidden="true"><use href="#arrow" /></svg></a>
           </div>
           <form
@@ -490,8 +490,8 @@
                 <option>Not sure yet</option>
               </select>
             </label>
-            <label>Estimated budget
-              <select name="budget" required>
+            <label>Estimated budget <span>(optional)</span>
+              <select name="budget">
                 <option value="">Select a range</option>
                 <option>Under $750</option>
                 <option>$750 – $1,499</option>
@@ -514,7 +514,7 @@
                 placeholder="What do you need, and when? Include your website link if you have one."></textarea>
             </label>
             <p class="wide help" id="how">
-              This opens a draft in your email app. Review it and press Send there to reach Max.
+              To reach Max, open the draft and press Send in your email app.
               Leave out passwords and payment details.
               <a href="privacy.html" target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (opens in a new tab)">Privacy Policy<svg aria-hidden="true"><use href="#arrow" /></svg></a>
             </p>

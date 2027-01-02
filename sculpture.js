@@ -129,6 +129,7 @@ function sculpture() {
   const motion = document.querySelector('#motion');
   const hero = document.querySelector('.hero');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
   const gl = canvas.getContext('webgl2', { antialias: true, powerPreference: 'low-power' });
   if (!gl) return;
   // Use a compositor animation for idle motion. Compile and draw the 3D

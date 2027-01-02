@@ -1,26 +1,29 @@
 @media (max-width: 930px) {
-  .header {
+  .header:not(.nav-ready) {
     position: static;
   }
-  .header .wrap {
+  .header:not(.nav-ready) .wrap {
     height: auto;
     padding-block: 16px;
     flex-wrap: wrap;
   }
-  .menu {
+  .header:not(.nav-ready) .menu {
     display: none;
   }
-  #nav {
+  .header:not(.nav-ready) #nav {
     position: static;
     visibility: visible;
     opacity: 1;
+    transform: none;
     order: 2;
+    width: 100%;
+    max-height: none;
     display: flex;
     flex-wrap: wrap;
     padding: 0;
     gap: 0 18px;
   }
-  #nav a {
+  .header:not(.nav-ready) #nav a {
     font-size: 15px;
     border: none;
     padding-block: 8px;

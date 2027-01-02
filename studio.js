@@ -27,6 +27,9 @@ function setupNavigation() {
   });
   matchMedia('(max-width: 930px)').addEventListener('change', () => setExpanded(false));
 
+  // Keep plain links available if the script never loads or setup stops early.
+  header.classList.add('nav-ready');
+  if (!('IntersectionObserver' in window)) return;
   const links = [...nav.querySelectorAll('a')];
   const active = new Set();
   const tracker = new IntersectionObserver(
@@ -140,9 +143,8 @@ function setupInquiry() {
   function draft() {
     const data = new FormData(form);
     for (const key of ['name', 'project']) {
-      if (!data.get(key).trim()) {
-        form.elements[key].setCustomValidity('Please enter more than spaces.');
-      }
+      const value = data.get(key);
+      form.elements[key].setCustomValidity(value && !value.trim() ? 'Please enter more than spaces.' : '');
     }
     if (!form.reportValidity()) return;
     const lines = [
@@ -150,7 +152,7 @@ function setupInquiry() {
       'Business: ' + (data.get('business').trim() || 'Not specified'),
       'Email: ' + data.get('email').trim(),
       'Project type: ' + data.get('type'),
-      'Estimated budget: ' + data.get('budget'),
+      'Estimated budget: ' + (data.get('budget') || 'Not specified'),
     ];
     if (!selected.hidden) lines.push('Interested in: ' + plan.textContent);
     lines.push('', 'Project description:', data.get('project').trim());
@@ -238,4 +240,4 @@ function setupMotion() {
 setupNavigation();
 setupShowcase();
 setupInquiry();
-setupMotion();
+if ('IntersectionObserver' in window) setupMotion();

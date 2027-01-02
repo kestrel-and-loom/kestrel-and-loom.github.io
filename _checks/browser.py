@@ -26,6 +26,7 @@ def inquiry(page):
     submit = form.locator("[type=submit]")
     copy.click()
     expect(form.locator("[name=name]")).to_be_focused()
+    assert form.locator("[name=name]").evaluate("e => e.validity.valueMissing && !e.validity.customError")
     for selector in [".service", "#sites .plan", "#care .plan"]:
         if "care" in selector:
             page.locator('[aria-controls="care"]').click()
@@ -85,6 +86,48 @@ def inquiry(page):
     expect(selected).to_be_hidden()
     expect(manual).to_be_hidden()
     expect(feedback).to_be_empty()
+    budget.select_option(value="")
+    project.fill("   ")
+    copy.click()
+    expect(project).to_be_focused()
+    assert project.evaluate("e => e.validity.customError")
+    project.fill("I need a quote")
+    kind.select_option(value="")
+    submit.click()
+    expect(kind).to_be_focused()
+    kind.select_option(label="Not sure yet")
+    submit.click()
+    fields = parse_qs(urlsplit(page.evaluate("window.capturedDraft")).query)
+    assert "Estimated budget: Not specified" in fields["body"][0]
+    assert "Interested in:" not in fields["body"][0]
+
+
+def degraded_resources(browser, base):
+    # JS is enabled, but the network never supplies the studio script.
+    page = browser.new_page(viewport={"width": 360, "height": 640})
+    page.route("**/studio.js", lambda route: route.abort())
+    page.goto(base)
+    expect(page.locator(".menu")).to_be_hidden()
+    expect(page.locator("#nav")).to_be_visible()
+    page.locator('#nav a[href="#pricing"]').click()
+    expect(page.locator("#care")).to_be_visible()
+    expect(page.locator(".email")).to_be_visible()
+    page.close()
+
+    page = browser.new_page(viewport={"width": 568, "height": 320}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.add_init_script("delete window.IntersectionObserver")
+    page.goto(base)
+    page.locator(".menu").click()
+    page.locator('#nav a[href="#faq"]').click()
+    assert page.url.endswith("#faq")
+    expect(page.locator("#motion")).to_be_hidden()
+    expect(page.locator(".sculpture img")).to_be_visible()
+    expect(page.locator("#copy")).to_be_visible()
+    assert not errors, errors
+    page.close()
+    print("Pass unavailable script and observer fallbacks")
 
 
 def home(page, width):
@@ -195,5 +238,7 @@ if __name__ == "__main__":
         expect(page.locator(".email")).to_be_visible()
         expect(page.locator("#motion")).to_be_hidden()
         print("Pass no-script fallback")
+        page.close()
+        degraded_resources(browser, base)
         browser.close()
     server.shutdown()

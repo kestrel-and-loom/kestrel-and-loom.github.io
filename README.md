@@ -37,9 +37,11 @@ The three pages share `policy.css`. Every studio and concept footer uses `footer
 - `portfolio.html` points to the work section. The former backup pages at `indexb*.html` point to the current homepage. The old copies remain in Git history.
 - `assets/kestrel.webp` uses the original monogram’s alpha mask. The site uses a locally hosted Latin subset of the Sora variable font with its license in `assets/fonts`. The concept imagery is generated for these fictional businesses.
 
+The small-screen navigation starts with ordinary links. The menu takes over only once its handlers are ready. Without observer APIs, the portfolio, pricing and inquiry remain usable and the sculpture keeps its still image.
+
 ## Contact flow
 
-The form prepares an email to `kestrelandloom@gmail.com`. The visitor reviews and sends it in their email client. GitHub Pages stores no submissions. Copy inquiry works without an email handler, with a selectable text fallback if clipboard permission is unavailable. Oversize drafts use the same manual handoff to avoid truncation.
+The budget field is optional. Blank budgets are marked “Not specified” in the prepared text. The form prepares an email to `kestrelandloom@gmail.com`. The visitor reviews and sends it in their email client. GitHub Pages stores no submissions. Copy inquiry works without an email handler, with a selectable text fallback if clipboard permission is unavailable. Oversize drafts use the same manual handoff to avoid truncation.
 
 To review, choose a service or a price, check the selection, fill the form, and compare the copied text with the email draft. Check blank and invalid inputs as well. No message needs to be sent during testing. Direct in-page delivery would require a configured form endpoint. Keep any private credentials on the server.
 
