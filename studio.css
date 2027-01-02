@@ -953,7 +953,7 @@ form :user-invalid {
   line-height: 1.45;
 }
 .feedback:empty {
-  display: none;
+  position: absolute;
 }
 .help a {
   display: inline-block;

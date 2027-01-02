@@ -91,18 +91,31 @@ function setupShowcase() {
 function setupInquiry() {
   const form = document.querySelector('#inquiry');
   const type = form.elements.type;
+  const budget = form.elements.budget;
+  let suggestedCare = false;
   const selected = form.querySelector('.selection');
   const plan = selected.querySelector('span');
   const feedback = form.querySelector('.feedback');
   const manual = form.querySelector('.manual');
   const copy = form.querySelector('#copy');
   const address = form.action.slice('mailto:'.length);
+  let revision = 0;
 
   function clearFeedback() {
+    revision++;
     feedback.textContent = '';
     manual.hidden = true;
+    manual.querySelector('textarea').value = '';
   }
   function choosePlan(name = '') {
+    // Only undo our own suggestion. Never replace a visitor's chosen budget.
+    if (type.value === 'Ongoing support' && !budget.value) {
+      budget.value = 'Monthly care';
+      suggestedCare = true;
+    } else if (type.value !== 'Ongoing support' && suggestedCare) {
+      budget.value = '';
+      suggestedCare = false;
+    }
     plan.textContent = name;
     selected.hidden = !name;
     clearFeedback();
@@ -114,6 +127,7 @@ function setupInquiry() {
     });
   });
   type.addEventListener('change', () => choosePlan());
+  budget.addEventListener('change', () => { suggestedCare = false; });
   selected.querySelector('button').addEventListener('click', () => {
     choosePlan();
     type.focus();
@@ -140,7 +154,7 @@ function setupInquiry() {
     ];
     if (!selected.hidden) lines.push('Interested in: ' + plan.textContent);
     lines.push('', 'Project description:', data.get('project').trim());
-    return lines.join('\n');
+    return lines.join('\n').replace(/\r?\n/g, '\r\n');
   }
 
   function showText(text) {
@@ -154,10 +168,14 @@ function setupInquiry() {
   copy.addEventListener('click', async () => {
     const text = draft();
     if (!text) return;
+    clearFeedback();
+    const current = revision;
     try {
       await navigator.clipboard.writeText(text);
+      if (current !== revision) return;
       feedback.textContent = 'Copied. Paste your inquiry into an email to ' + address + '.';
     } catch {
+      if (current !== revision) return;
       feedback.textContent = 'Select and copy the text below.';
       showText(text);
     }
@@ -166,10 +184,11 @@ function setupInquiry() {
     event.preventDefault();
     const text = draft();
     if (!text) return;
+    clearFeedback();
     const url = form.action + '?subject=Website%20project%20inquiry&body=' + encodeURIComponent(text);
     // Mail clients can silently truncate long drafts.
     if (url.length > 1900) {
-      feedback.textContent = 'This draft may be too long for an email link. Copy the full inquiry below instead.';
+      feedback.textContent = 'This inquiry is too long for an email link. Copy the full text below and send it to ' + address + '.';
       showText(text);
       return;
     }

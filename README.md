@@ -12,10 +12,15 @@ Run these checks from the same directory.
 python3 _checks/site.py
 node --check studio.js
 node --check sculpture.js
+node --check policy.js
 git diff --check
 ```
 
-The Python checks verify local links and fragment targets, asset references, project-type options, inquiry destination, policy navigation, draft status and the canonical domain. The scripts use the standard library.
+The standard-library suite checks links, fragment targets, assets, pricing, inquiry fields, policy navigation, metadata and static content security policies.
+
+For interaction tests run `python3 _checks/browser.py` with Playwright for Python and Chromium installed. Set `CHROMIUM` to a custom executable if needed. The runner serves this checkout on an ephemeral loopback port. It tests phone, tablet and desktop layouts and a JavaScript-disabled fallback. It captures the draft URL in the test browser and stubs the clipboard. It never sends mail.
+
+The pages restrict active content to local resources with a meta content security policy. Keep scripts and styles in files. Review these directives and the privacy disclosures before adding a form processor, analytics, external fonts or embeds.
 
 ## Policy drafts
 
